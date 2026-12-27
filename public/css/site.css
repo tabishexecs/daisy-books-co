@@ -45,6 +45,9 @@ header nav a[aria-current]{background:var(--fill);color:var(--ink)}
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .actions>button svg{width:18px;height:18px}
 .sponsor img{display:block}
+/* The artwork fills the round button; in the card it's a small square. */
+.sponsor>a img{border-radius:50%}
+.who img{border-radius:4px}
 /* The sponsor's card, lined up with the right edge of the buttons. Its top padding bridges the gap below the logo, so the mouse can
    move from one to the other, and it waits a moment before closing. app.js adds .shut when Escape is pressed. */
 .ad{position:absolute;top:100%;right:0;width:288px;padding-top:12px;font-size:14px;line-height:20px;opacity:0;visibility:hidden;translate:0 -4px;transition:opacity .15s ease .12s,translate .15s ease .12s,visibility .15s .12s}
