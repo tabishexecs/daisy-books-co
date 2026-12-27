@@ -121,10 +121,31 @@ a.go:hover{color:var(--ink)}
 body.browse #feature{display:none}
 #products{transition:padding-top .3s ease}
 body.browse header:not(.searching)~main #products{padding-top:32px}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--rule)}
-.tabs{display:flex;gap:24px;overflow-x:auto;min-width:0;max-width:100%}
-.tabs button{padding:12px 0;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
-.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+/* Folder tabs: the chosen category is a glass tab that runs on into a sheet of glass behind the products. The sheet has no sides or
+   bottom: it fades into the page across the margins beside the products (--fade) and at its foot.
+   Glass needs something behind it, so a soft grey shade (#products::before) lies under the sheet and fades out the same way.
+   There is no backdrop-filter: blurring a smooth shade changes nothing you can see. */
+main{overflow-x:clip}
+#products{position:relative;isolation:isolate;--fade:clamp(16px,(100vw - 1072px)/2,240px)}
+#products::before,.panel::before{content:"";position:absolute;z-index:-1;left:50%;width:min(100vw,1552px);translate:-50%;pointer-events:none;
+  mask:linear-gradient(90deg,#0000,#0000001a calc(var(--fade)*.3),#00000073 calc(var(--fade)*.65),#000 var(--fade),#000 calc(100% - var(--fade)),#00000073 calc(100% - var(--fade)*.65),#0000001a calc(100% - var(--fade)*.3),#0000),
+    linear-gradient(var(--top),#000 320px,#000 calc(100% - 320px),#0000);mask-composite:intersect}
+#products::before{--top:#0000;top:0;bottom:-32px;background:#0002}
+.panel::before{--top:#000;top:0;bottom:-32px;background:var(--glass)}
+:is(.tabs button[aria-pressed=true],.panel){--glass:rgba(255,255,255,.5)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:12px 24px;color:#555;border-radius:12px 12px 0 0;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{background:linear-gradient(rgba(255,255,255,.85),var(--glass));color:var(--ink)}
+/* The tabs' row clips anything outside it, so the keyboard ring is drawn inside. */
+.tabs button:focus-visible{outline-offset:-2px}
+.panel{position:relative;padding:16px 0;transition:margin-top .3s ease}
+header.searching~main .panel{margin-top:16px}
+/* For people who ask their device for less transparency: a plain, solid sheet. */
+@media (prefers-reduced-transparency:reduce){.tabs button[aria-pressed=true],.panel::before{background:#e4e4e4}#products::before{display:none}}
+@media (max-width:500px){.tabs button{padding-left:11px;padding-right:11px}.panel{padding:8px 0}}
 body{overflow-anchor:none}
 .searchwrap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
 header.searching+.searchwrap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease}
@@ -146,18 +167,18 @@ header.searching~main .bar{display:none}
 .hint{position:absolute;inset:0 16px 0 42px;display:flex;align-items:center;gap:.25em;overflow:hidden;white-space:nowrap;color:var(--mute);pointer-events:none}
 .hint span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .searchbar input:not(:placeholder-shown)+.hint{display:none}
-@media (prefers-reduced-motion:reduce){.searchwrap,header.searching+.searchwrap{transition:none}}
+@media (prefers-reduced-motion:reduce){.searchwrap,header.searching+.searchwrap,.panel{transition:none}}
 /* No built-in clear (×) button inside the search field. */
 .searchbar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:32px}
-.item .ph{aspect-ratio:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.item .ph{aspect-ratio:1;background:none}
 /* For photos that fill their frame, so they sit at the same visual size as the rest. */
 .item .ph.inset img{padding:16%}
 .line{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .item h3{font-size:inherit;line-height:inherit;font-weight:400}
 /* The name is a button stretched over the whole card, so a click anywhere opens the details. */
 .item .open{padding:0;text-align:left}
-.item .open::after{content:"";position:absolute;inset:0;border-radius:16px}
+.item .open::after{content:"";position:absolute;inset:0;border-radius:12px}
 .item .go{z-index:1}
 .item a.price{position:relative;z-index:1}
 /* "on" + the small Amazon logo. The smile hangs below the line, so the "a" sits level with the text. */
@@ -165,8 +186,8 @@ a.price:has(img){text-decoration:none}
 a.price img{display:inline-block;width:16px;height:16px;margin:-2px 0 -4px 1px;vertical-align:-.3px}
 .item p+.line{margin-top:4px}
 .item p{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* The white card holds the photo and its details, all set at 14px. */
-.item{font-size:14px;line-height:20px;min-width:0;background:var(--fill);border-radius:16px;padding-bottom:16px}
+/* The card, white on the glass, holds the photo and its details, all set at 14px. */
+.item{font-size:14px;line-height:20px;min-width:0;background:var(--fill);border-radius:12px;padding-bottom:16px}
 .item .line,.item p{padding-left:16px;padding-right:16px}
 #empty{padding:48px 0}
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item .line{display:block}}
