@@ -123,5 +123,29 @@
       ["ISBN", "9789358561128"]
     ],
     "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789358561128"
+  },
+  {
+    "slug": "metamorphosis-deluxe",
+    "name": "Metamorphosis: Deluxe Hardbound Edition",
+    "brand": "Franz Kafka",
+    "note": "Kafka's best-known story in hardback",
+    "kind": "Classic literature",
+    "category": "Classics",
+    "price_inr": 399,
+    "why": "Kafka's strange, short classic about a man who wakes up as an insect, in a deluxe hardback.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/metamorphosis-deluxe.jpg",
+    "url": "https://www.amazon.in/dp/9370898999",
+    "image_inset": true,
+    "featured": false,
+    "position": 6,
+    "specs": [
+      ["Author", "Franz Kafka"],
+      ["Format", "Hardback"],
+      ["Pages", "96"],
+      ["Size", "14 × 21.6 cm"],
+      ["Publisher", "Fingerprint, 2025"],
+      ["ISBN", "9789370898998"]
+    ],
+    "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789370898998"
   }
 ]
