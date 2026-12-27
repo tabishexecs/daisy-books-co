@@ -70,11 +70,13 @@ function openWindow(d){
 function openProduct(p){
   if(!p)return;
   const specs=Array.isArray(p.specs)&&p.specs.length?p.specs:SPEC_ROWS.map(k=>[k,'—']),edition=editionOf(p.name);
+  /* What the edition adds comes first when it's listed, then the edition, then the rest in their own order. */
+  const isNew=([k])=>k==='New in this edition',rows=[...specs.filter(isNew),...(edition?[['Edition',edition]]:[]),...specs.filter(r=>!isNew(r))];
   $('detailBody').innerHTML=`<div class="sum">
 <div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>
 <div class="what"><div class="name"><h2 id="detailTitle">${esc(shortName(p.name))}</h2><p class="mute" id="detailWhy">${esc(p.why||p.note||'')}</p></div>
 <div class="buy">${p.url?`<a class="shop" ${link(p)}>${isAmazon(p.url)?'Buy on Amazon':'Buy'} ${ARROW}</a>${isAmazon(p.url)?`<p class="small mute">${DISCLOSURE}</p>`:''}`:`<span class="shop" aria-disabled="true">Buy ${ARROW}</span>`}</div></div></div>
-<dl class="specs">${(edition?[['Edition',edition],...specs]:specs).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${creditHTML(p.credit)}`;
+<dl class="specs">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${creditHTML(p.credit)}`;
   swipeSpecs();
   $('detailBody').parentElement.scrollTop=0;
   openWindow($('detail'));
