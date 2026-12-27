@@ -147,5 +147,30 @@
       ["ISBN", "9789370898998"]
     ],
     "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789370898998"
+  },
+  {
+    "slug": "good-girls-guide-to-murder-collectors",
+    "name": "A Good Girl's Guide to Murder: Collector's Edition",
+    "brand": "Holly Jackson",
+    "note": "Hardback with sprayed edges and a ribbon",
+    "kind": "Young adult thriller",
+    "category": "Mystery",
+    "price_inr": 1299,
+    "why": "A student reopens her town's closed murder case, in a collector's hardback with sprayed edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/good-girls-guide-to-murder-collectors.png",
+    "url": "https://www.amazon.in/dp/0008653143",
+    "image_inset": true,
+    "featured": false,
+    "position": 7,
+    "specs": [
+      ["Author", "Holly Jackson"],
+      ["Format", "Hardback"],
+      ["New in this edition", "Letter from the author, sprayed edges, ribbon bookmark"],
+      ["Pages", "448"],
+      ["Size", "14.1 × 22.2 × 3.8 cm"],
+      ["Publisher", "Electric Monkey, October 2023"],
+      ["ISBN", "9780008653149"]
+    ],
+    "specs_source": "https://www.WHSmith.co.uk/products/a-good-girls-guide-to-murder-a-good-girls-guide-to-murder-book-1/holly-jackson/hardback/9780008653149.html"
   }
 ]
