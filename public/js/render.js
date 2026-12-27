@@ -29,7 +29,11 @@ const SEAL='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id
 export const featureHTML=f=>f?`${ph(f)}<article><p class="small pick">${SEAL}Pick of the Month</p><div class="title"><h2><button type="button" class="open" aria-haspopup="dialog">${esc(f.name)}</button></h2>${go(f)}</div><p class="mute">${esc(f.why)}</p>
 <dl><div><dt class="mute">Price</dt><dd>${price(f)}</dd></div><div><dt class="mute">Type</dt><dd>${esc(f.kind)}</dd></div></dl></article>`:'';
 export const tabsHTML=(tabs,cat)=>tabs.map(t=>`<button aria-pressed="${t===cat}" data-cat="${esc(t)}">${esc(t)}</button>`).join('');
-export const cardsHTML=(P,list)=>list.map(p=>`<article class="item">${ph(p)}${go(p)}${p.brand?`<p class="small">${esc(p.brand)}</p>`:''}<div class="line"><h3><button type="button" class="open" data-i="${P.indexOf(p)}" aria-haspopup="dialog">${esc(p.name)}</button></h3>${price(p)}</div></article>`).join('');
+/* Names are written "The Jungle Book: 130th Anniversary Edition". Cards and the details window show just the book's name;
+   the edition, whatever follows the last colon, is a row in the specifications. */
+export const shortName=n=>n.replace(/:\s[^:]*$/,'');
+export const editionOf=n=>n.slice(shortName(n).length).replace(/^:\s+/,'');
+export const cardsHTML=(P,list)=>list.map(p=>`<article class="item">${ph(p)}${go(p)}${p.brand?`<p class="small">${esc(p.brand)}</p>`:''}<div class="line"><h3><button type="button" class="open" data-i="${P.indexOf(p)}" aria-haspopup="dialog">${esc(shortName(p.name))}</button></h3>${price(p)}</div></article>`).join('');
 /* Marquee: eight tiles, all with a photo (an empty tile looks broken). With fewer than eight photos they repeat to fill
    the strip. The set is then repeated twice so the loop has no seam. */
 export const thumbsHTML=P=>{const pics=P.filter(p=>p.img);if(!pics.length)return '';const set=Array.from({length:8},(_,i)=>`<i><img src="${esc(pics[i%pics.length].img)}" alt=""></i>`).join('');return `<div>${set+set}</div>`};
