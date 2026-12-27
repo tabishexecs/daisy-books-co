@@ -1,5 +1,5 @@
 import {esc,link,isAmazon,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,thumbsHTML} from './render.js';
-import {drawDissolve} from './dissolve.js';
+import {drawDissolve,clearDissolve} from './dissolve.js';
 const $=id=>document.getElementById(id);
 /* Products arrive inside the page (see lib/page.js), or else from /api/products (see api/products.js). */
 let P=[],f=null,tabs=['All'],loaded=false;
@@ -208,10 +208,30 @@ function welcome(){
   drawVeil();
 }
 const drawVeil=()=>drawDissolve($('welcomeVeil'),spelled(),true);
-addEventListener('resize',()=>{if($('welcome').open)drawVeil()});
-$('welcomeX').onclick=$('welcomeGo').onclick=()=>$('welcome').close();
+addEventListener('resize',()=>{if($('welcome').open&&!leaving)drawVeil()});
+/* Closing: the window fades quickly while the overlay rolls off the page (see clearDissolve). Once the window is gone the dialog
+   closes, and the overlay finishes on top of the page, which can already be scrolled and clicked. */
+let leaving=false;
+function leaveWelcome(){
+  const d=$('welcome'),veil=$('welcomeVeil');
+  if(leaving)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return d.close();
+  leaving=true;
+  /* Keeps its size when the scrollbar comes back. */
+  veil.style.width=veil.clientWidth+'px';veil.style.height=veil.clientHeight+'px';
+  d.classList.add('leaving');
+  const out=d.querySelector('.welcome').animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.98)'}],{duration:280,easing:'ease-in-out',fill:'forwards'});
+  const closed=out.finished.then(()=>{document.body.append(veil);d.close();out.cancel()});
+  clearDissolve(veil,()=>closed.then(()=>{
+    d.prepend(veil);veil.style.width=veil.style.height='';
+    d.classList.remove('leaving');leaving=false;
+  }));
+}
+$('welcomeX').onclick=$('welcomeGo').onclick=leaveWelcome;
+/* Escape. Browsers don't always let a page hold the dialog open; then the overlay moves onto the page at once, so it doesn't blink. */
+$('welcome').oncancel=e=>{e.preventDefault();leaveWelcome();if(leaving&&!e.defaultPrevented)document.body.append($('welcomeVeil'))};
 /* A click outside the window closes it too. */
-$('welcome').onclick=e=>{if(!e.target.closest('.welcome'))$('welcome').close()};
+$('welcome').onclick=e=>{if(!e.target.closest('.welcome'))leaveWelcome()};
 async function start(){
   /* Usually the server has already drawn the products into the page. The browser takes them from
      there, notes what is on screen, and redraws only what differs (for example on #browse). */

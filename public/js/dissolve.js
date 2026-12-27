@@ -69,7 +69,8 @@ function level(p,now){
   const t=now/p.every+p.from,n=Math.floor(t),k=Math.min(1,(t-n)*p.every/380),e=k*k*(3-2*k);
   return choice(p,n-1)*(1-e)+choice(p,n)*e;
 }
-function paint({canvas,still,blocks,pieces,dpr},now){
+/* glow, if given, says how much darker a piece is than it would be by itself. */
+function paint({canvas,still,blocks,pieces,dpr},now,glow){
   const g=canvas.getContext('2d');
   g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
   g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(still,0,0);
@@ -85,12 +86,53 @@ function paint({canvas,still,blocks,pieces,dpr},now){
   let bold=false;
   g.fillStyle=INK;
   for(const p of pieces){
-    const a=level(p,now);
+    const a=glow?Math.max(level(p,now),glow(p)):level(p,now);
     if(a<.02)continue;
     if(p.foot&&!bold){bold=true;g.font=font(true)}
     g.globalAlpha=p.foot?a*.9:a*.75;
     for(const q of p.cells)g.fillText(q.ch,q.x+W/2,q.y+H/2+.5);
   }
+}
+
+/* Takes the overlay away by carrying on with the same picture: its edge rolls down the screen, and the page forms behind it out of
+   small squares, two letters wide. The squares near the edge go in random order, so it has no line, and the letters stay alive and
+   light up just before they go. Behind the edge the overlay is already the page's own colour, so the two run into each other.
+   ROLL is how long the edge takes to cross the screen, SCATTER how loose it is, FADE how long one square takes, all in ms.
+   Calls done() once nothing is left. */
+const ROLL=700,SCATTER=450,FADE=240;
+export function clearDissolve(canvas,done){
+  const picture=drawn.get(canvas);
+  eye.unobserve(canvas);seen.delete(canvas);drawn.delete(canvas);
+  if(!picture||calm.matches)return done();
+  const {dpr}=picture,{width,height}=canvas,g=canvas.getContext('2d'),page=getComputedStyle(canvas).getPropertyValue('--bg').trim();
+  const sx=W*2*dpr,sy=H*dpr,cols=Math.ceil(width/sx),rows=Math.ceil(height/sy);
+  /* When each square starts to go. The edge keeps the roll it has in the picture. */
+  const at=new Float32Array(cols*rows);
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)
+    at[r*cols+c]=Math.max(0,r/rows*ROLL+(wave(c/13,3)-.5)*200+(Math.random()+Math.random())/2*SCATTER);
+  const end=at.reduce((a,b)=>Math.max(a,b),0)+FADE;
+  /* What is left of the overlay, one pixel per square, stretched over it without smoothing. */
+  const mask=document.createElement('canvas'),m=mask.getContext('2d'),left=m.createImageData(mask.width=cols,mask.height=rows);
+  let from=0,t=0;
+  /* About half of the pieces turn dark as the edge comes near. */
+  const glow=p=>{
+    if(!p.cells.length||rand(p.id,1,13)>.5)return 0;
+    const {x,y}=p.cells[0],k=1-Math.abs(at[Math.floor(y/H)*cols+Math.floor(x/W/2)]-t)/260;
+    return k>0?k*k*(3-2*k):0;
+  };
+  requestAnimationFrame(function step(now){
+    from||=now;t=now-from;
+    if(t>=end){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,width,height);return done()}
+    paint(picture,now,glow);
+    g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
+    /* The overlay is see-through above its edge, so the page colour goes in behind the letters first. */
+    g.globalCompositeOperation='destination-over';g.fillStyle=page;g.fillRect(0,0,width,height);
+    for(let i=0;i<at.length;i++){const k=Math.min(1,Math.max(0,(t-at[i])/FADE));left.data[i*4+3]=255*(1-k*k*(3-2*k))}
+    m.putImageData(left,0,0);
+    g.imageSmoothingEnabled=false;g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0,cols*sx,rows*sy);
+    g.imageSmoothingEnabled=true;g.globalCompositeOperation='source-over';
+    requestAnimationFrame(step);
+  });
 }
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -101,5 +143,5 @@ function tick(now){
   frame=requestAnimationFrame(tick);
 }
 const start=()=>{if(!frame)frame=requestAnimationFrame(tick)};
-const eye=new IntersectionObserver(list=>{for(const e of list)seen[e.isIntersecting?'add':'delete'](e.target);start()});
+const eye=new IntersectionObserver(list=>{for(const e of list)seen[e.isIntersecting&&drawn.has(e.target)?'add':'delete'](e.target);start()});
 calm.addEventListener('change',start);
