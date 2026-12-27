@@ -147,5 +147,55 @@
       ["ISBN", "9789370898998"]
     ],
     "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789370898998"
+  },
+  {
+    "slug": "good-girls-guide-to-murder-collectors",
+    "name": "A Good Girl's Guide to Murder: Collector's Edition",
+    "brand": "Holly Jackson",
+    "note": "Hardback with sprayed edges and a ribbon",
+    "kind": "Young adult thriller",
+    "category": "Mystery",
+    "price_inr": 1299,
+    "why": "A student reopens her town's closed murder case, in a collector's hardback with sprayed edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/good-girls-guide-to-murder-collectors.png",
+    "url": "https://www.amazon.in/dp/0008653143",
+    "image_inset": true,
+    "featured": false,
+    "position": 7,
+    "specs": [
+      ["Author", "Holly Jackson"],
+      ["Format", "Hardback"],
+      ["New in this edition", "Letter from the author, sprayed edges, ribbon bookmark"],
+      ["Pages", "448"],
+      ["Size", "14.1 × 22.2 × 3.8 cm"],
+      ["Publisher", "Electric Monkey, October 2023"],
+      ["ISBN", "9780008653149"]
+    ],
+    "specs_source": "https://www.WHSmith.co.uk/products/a-good-girls-guide-to-murder-a-good-girls-guide-to-murder-book-1/holly-jackson/hardback/9780008653149.html"
+  },
+  {
+    "slug": "as-good-as-dead-collectors",
+    "name": "As Good As Dead: Collector's Edition",
+    "brand": "Holly Jackson",
+    "note": "Last book of the Good Girl's Guide trilogy",
+    "kind": "Young adult thriller",
+    "category": "Mystery",
+    "price_inr": 1299,
+    "why": "The last book in the A Good Girl's Guide to Murder trilogy, in a matching collector's hardback.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/as-good-as-dead-collectors.png",
+    "url": "https://www.amazon.in/dp/0008680876",
+    "image_inset": true,
+    "featured": false,
+    "position": 8,
+    "specs": [
+      ["Author", "Holly Jackson"],
+      ["Format", "Hardback"],
+      ["Series", "A Good Girl's Guide to Murder, book 3"],
+      ["Pages", "576"],
+      ["Size", "14.1 × 22.2 × 5 cm"],
+      ["Publisher", "Electric Monkey, July 2024"],
+      ["ISBN", "9780008680879"]
+    ],
+    "specs_source": "https://www.abebooks.co.uk/products/isbn/9780008680879"
   }
 ]
