@@ -209,7 +209,7 @@ function welcome(){
 }
 const drawVeil=()=>drawDissolve($('welcomeVeil'),spelled(),true);
 addEventListener('resize',()=>{if($('welcome').open&&!leaving)drawVeil()});
-/* Closing: the window fades quickly while the overlay rolls off the page (see clearDissolve). Once the window is gone the dialog
+/* Closing: the window fades quickly while the page forms through the overlay in patches (see clearDissolve). Once the window is gone the dialog
    closes, and the overlay finishes on top of the page, which can already be scrolled and clicked. */
 let leaving=false;
 function leaveWelcome(){

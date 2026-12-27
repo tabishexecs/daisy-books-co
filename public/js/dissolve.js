@@ -94,27 +94,33 @@ function paint({canvas,still,blocks,pieces,dpr},now,glow){
   }
 }
 
-/* Takes the overlay away by carrying on with the same picture: its edge rolls down the screen, and the page forms behind it out of
-   small squares, two letters wide. The squares near the edge go in random order, so it has no line, and the letters stay alive and
-   light up just before they go. Behind the edge the overlay is already the page's own colour, so the two run into each other.
-   ROLL is how long the edge takes to cross the screen, SCATTER how loose it is, FADE how long one square takes, all in ms.
+/* Takes the overlay away by carrying on with the same picture: the page forms in patches all over the screen at once, in no
+   direction, and they grow until they meet. They are made of small squares, two letters wide. The squares near a patch's edge go
+   in random order, so it has no line, and the letters stay alive and light up just before they go.
+   GROW is how long the patches take to meet, SCATTER how loose their edges are, FADE how long one square takes, all in ms.
    Calls done() once nothing is left. */
-const ROLL=700,SCATTER=450,FADE=240;
+const GROW=750,SCATTER=400,FADE=240;
+/* Like wave(), but changing smoothly both ways: hills and dips with no direction. */
+const hills=(x,y,s)=>{
+  const i=Math.floor(x),j=Math.floor(y),t=x-i,u=y-j,e=t*t*(3-2*t),v=u*u*(3-2*u);
+  return (rand(i,j,s)*(1-e)+rand(i+1,j,s)*e)*(1-v)+(rand(i,j+1,s)*(1-e)+rand(i+1,j+1,s)*e)*v;
+};
 export function clearDissolve(canvas,done){
   const picture=drawn.get(canvas);
   eye.unobserve(canvas);seen.delete(canvas);drawn.delete(canvas);
   if(!picture||calm.matches)return done();
   const {dpr}=picture,{width,height}=canvas,g=canvas.getContext('2d'),page=getComputedStyle(canvas).getPropertyValue('--bg').trim();
   const sx=W*2*dpr,sy=H*dpr,cols=Math.ceil(width/sx),rows=Math.ceil(height/sy);
-  /* When each square starts to go. The edge keeps the roll it has in the picture. */
-  const at=new Float32Array(cols*rows);
-  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)
-    at[r*cols+c]=Math.max(0,r/rows*ROLL+(wave(c/13,3)-.5)*200+(Math.random()+Math.random())/2*SCATTER);
+  /* When each square starts to go: the lowest dips first, then outwards from them. Going by rank keeps the pace even.
+     The patches are different every time, and smaller on small screens. */
+  const at=new Float32Array(cols*rows),size=6+cols/16,seed=Math.floor(Math.random()*1e6);
+  const land=at.map((_,i)=>{const x=i%cols/size,y=Math.floor(i/cols)/size;return hills(x,y,seed)+.35*hills(x*2.3,y*2.3,seed+1)});
+  [...land.keys()].sort((a,b)=>land[a]-land[b]).forEach((i,n)=>{at[i]=n/at.length*GROW+(Math.random()+Math.random())/2*SCATTER});
   const end=at.reduce((a,b)=>Math.max(a,b),0)+FADE;
   /* What is left of the overlay, one pixel per square, stretched over it without smoothing. */
   const mask=document.createElement('canvas'),m=mask.getContext('2d'),left=m.createImageData(mask.width=cols,mask.height=rows);
   let from=0,t=0;
-  /* About half of the pieces turn dark as the edge comes near. */
+  /* About half of the pieces turn dark as a patch comes near. */
   const glow=p=>{
     if(!p.cells.length||rand(p.id,1,13)>.5)return 0;
     const {x,y}=p.cells[0],k=1-Math.abs(at[Math.floor(y/H)*cols+Math.floor(x/W/2)]-t)/260;
