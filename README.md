@@ -31,7 +31,7 @@ Open the database from Vercel: **Storage → greatvalue-db → Open in Neon → 
 | --- | --- |
 | `slug` | Short unique id, e.g. `lamy-safari` |
 | `name`, `kind`, `category` | Name, type (e.g. "Fountain pen"), and tab. Tabs say what the product is for: Work, Listen, Gaming, Everyday, or a new one. For more than one tab, separate them with commas: `Work, Everyday` |
-| | For books, write the name as `Book name: Edition`, e.g. `The Jungle Book: 130th Anniversary Edition`. Cards and the details window show only the part before the last colon, and the edition becomes the first row of the specifications, so don't add it to `specs`. The featured pick shows the full name |
+| | For books, write the name as `Book name: Edition`, e.g. `The Jungle Book: 130th Anniversary Edition`. Cards and the details window show only the part before the last colon, and the edition becomes a row at the top of the specifications, so don't add it to `specs`. If an edition adds something, list it in `specs` as `New in this edition`; that row is always shown first. The featured pick shows the full name |
 | `brand` | The maker, e.g. "Casio". Shown on the card above the name and price |
 | `note` | One short line, shown in the details window when there is no `why` |
 | `why` | Longer text, shown when the product is featured |
