@@ -1,4 +1,4 @@
-import {esc,link,isAmazon,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,thumbsHTML} from './render.js';
+import {esc,link,isAmazon,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,thumbsHTML,shortName,editionOf} from './render.js';
 import {drawDissolve,clearDissolve} from './dissolve.js';
 const $=id=>document.getElementById(id);
 /* Products arrive inside the page (see lib/page.js), or else from /api/products (see api/products.js). */
@@ -52,6 +52,8 @@ function draw(){
   const l=visible(P,f,{cat,q,browsing});
   put($('grid'),cardsHTML(P,l));
   $('empty').hidden=!loaded||!!l.length;
+  /* When the featured pick is the only product, there is nothing to list below it. */
+  $('products').hidden=browsing&&P.length===1;
 }
 /* A click anywhere on a card opens its details. The arrow still goes straight to the shop. */
 $('grid').onclick=e=>{const b=e.target.closest('.open');if(b)openProduct(P[b.dataset.i])};
@@ -67,12 +69,12 @@ function openWindow(d){
 }
 function openProduct(p){
   if(!p)return;
-  const specs=Array.isArray(p.specs)&&p.specs.length?p.specs:SPEC_ROWS.map(k=>[k,'—']);
+  const specs=Array.isArray(p.specs)&&p.specs.length?p.specs:SPEC_ROWS.map(k=>[k,'—']),edition=editionOf(p.name);
   $('detailBody').innerHTML=`<div class="sum">
 <div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>
-<div class="what"><div class="name"><h2 id="detailTitle">${esc(p.name)}</h2><p class="mute" id="detailWhy">${esc(p.why||p.note||'')}</p></div>
+<div class="what"><div class="name"><h2 id="detailTitle">${esc(shortName(p.name))}</h2><p class="mute" id="detailWhy">${esc(p.why||p.note||'')}</p></div>
 <div class="buy">${p.url?`<a class="shop" ${link(p)}>${isAmazon(p.url)?'Buy on Amazon':'Buy'} ${ARROW}</a>${isAmazon(p.url)?`<p class="small mute">${DISCLOSURE}</p>`:''}`:`<span class="shop" aria-disabled="true">Buy ${ARROW}</span>`}</div></div></div>
-<dl class="specs">${specs.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${creditHTML(p.credit)}`;
+<dl class="specs">${(edition?[['Edition',edition],...specs]:specs).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${creditHTML(p.credit)}`;
   swipeSpecs();
   $('detailBody').parentElement.scrollTop=0;
   openWindow($('detail'));
