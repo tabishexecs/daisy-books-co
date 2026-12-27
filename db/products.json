@@ -75,5 +75,53 @@
       ["ISBN", "9780008471286"]
     ],
     "specs_source": "https://theportobellobookshop.com/9780008471286"
+  },
+  {
+    "slug": "sherlock-holmes-novels-deluxe",
+    "name": "The Complete Novels of Sherlock Holmes: Deluxe Hardbound Edition",
+    "brand": "Arthur Conan Doyle",
+    "note": "All four Holmes novels in one hardback",
+    "kind": "Detective novels",
+    "category": "Classics, Mystery",
+    "price_inr": 799,
+    "why": "All four Sherlock Holmes novels together in one deluxe hardback.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/sherlock-holmes-novels-deluxe.png",
+    "url": "https://www.amazon.in/dp/9387779688",
+    "image_inset": true,
+    "featured": false,
+    "position": 4,
+    "specs": [
+      ["Author", "Arthur Conan Doyle"],
+      ["Format", "Hardback"],
+      ["Pages", "632"],
+      ["Publisher", "Fingerprint, 2018"],
+      ["ISBN", "9789387779686"]
+    ],
+    "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789387779686"
+  },
+  {
+    "slug": "virginia-woolf-greatest-works-deluxe",
+    "name": "Virginia Woolf: Her Greatest Works: Deluxe Hardbound Edition",
+    "brand": "Virginia Woolf",
+    "note": "Three of Woolf's best-known books in one",
+    "kind": "Classic literature",
+    "category": "Classics",
+    "price_inr": 699,
+    "why": "To the Lighthouse, Mrs Dalloway and A Room of One's Own together in one deluxe hardback.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/virginia-woolf-greatest-works-deluxe.jpg",
+    "url": "https://www.amazon.in/dp/9358561122",
+    "image_inset": true,
+    "featured": false,
+    "position": 5,
+    "specs": [
+      ["Author", "Virginia Woolf"],
+      ["Format", "Hardback, gold foiling"],
+      ["Pages", "400"],
+      ["Size", "14.5 × 22.4 × 2.5 cm"],
+      ["Weight", "417 g"],
+      ["Publisher", "Fingerprint, 2023"],
+      ["ISBN", "9789358561128"]
+    ],
+    "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789358561128"
   }
 ]
