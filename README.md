@@ -52,10 +52,10 @@ Discover shows the featured pick, then sections of up to six books, newest (high
 
 | Section | Which books |
 | --- | --- |
-| In a slipcase | `Format` in `specs` mentions "slipcase" |
-| Foil covers and painted edges | `Format` in `specs` mentions "foil" or "edges" |
-| Timeless classics | `category` includes Classics but not Fantasy |
-| Into other worlds | `category` includes Fantasy |
+| In a Slipcase | `Format` in `specs` mentions "slipcase" |
+| Foil Covers and Painted Edges | `Format` in `specs` mentions "foil" or "edges" |
+| Timeless Classics | `category` includes Classics but not Fantasy |
+| Into Other Worlds | `category` includes Fantasy |
 
 For a matching set, write the `Series` row as `A Song of Ice and Fire, book 2 of 5`. Only book 1 is then shown on Discover, so the set doesn't fill a section.
 

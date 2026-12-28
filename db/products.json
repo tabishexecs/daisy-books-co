@@ -567,26 +567,51 @@
     "specs_source": "https://lovereading.co.uk/book/9780008228569/isbn/A-Game-of-Thrones-by-George-RR-Martin.html"
   },
   {
-    "slug": "dracula-deluxe",
-    "name": "Dracula: Deluxe Hardbound Edition",
+    "slug": "dracula-blackstone",
+    "name": "Dracula: Deluxe Hardcover Collector's Edition",
     "brand": "Bram Stoker",
-    "note": "Gothic hardback with gilded edges",
+    "note": "Black hardback with red foil title",
     "kind": "Gothic horror",
     "category": "Classics",
     "price_inr": 0,
-    "why": "The vampire story told through diaries and letters, in a gothic hardback with a golden bat and gilded page edges.",
-    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/dracula-deluxe.jpg",
-    "url": "https://www.amazon.in/dp/9354403786",
+    "why": "The vampire story told through diaries and letters, in a black hardback with a dripping red foil title and sprayed page edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/dracula-blackstone.jpg",
+    "url": "https://www.amazon.in/dp/B0DYK67DFS",
     "image_inset": true,
     "featured": false,
     "position": 25,
     "specs": [
       ["Author", "Bram Stoker"],
-      ["Format", "Hardback, gilded edges, designed endpapers"],
-      ["Pages", "440"],
-      ["Publisher", "Fingerprint, March 2022"],
-      ["ISBN", "9789354403781"]
+      ["Format", "Hardback, foil cover, sprayed edges, illustrated"],
+      ["Pages", "495"],
+      ["Publisher", "Blackstone Publishing, October 2025"],
+      ["ISBN", "9798200927814"]
     ],
-    "specs_source": "https://www.abebooks.com/9789354403781/Dracula-Deluxe-Hardbound-Edition-Bram-9354403786/plp"
+    "specs_source": "https://www.blackstonepublishing.com/products/book-fu0y"
+  },
+  {
+    "slug": "narnia-lion-witch-wardrobe",
+    "name": "The Lion, the Witch and the Wardrobe: Deluxe Collector's Edition",
+    "brand": "C. S. Lewis",
+    "note": "Hardback with foil jacket and snowy edges",
+    "kind": "Children's classic",
+    "category": "Classics, Fantasy",
+    "price_inr": 0,
+    "why": "Lucy steps through a wardrobe into snowy Narnia, in a hardback with a foil jacket and a winter forest on the page edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/narnia-lion-witch-wardrobe.jpg",
+    "url": "https://www.amazon.in/dp/006351625X",
+    "image_inset": true,
+    "featured": false,
+    "position": 26,
+    "specs": [
+      ["Author", "C. S. Lewis"],
+      ["Format", "Hardback, foil jacket, printed edges, gold foil on the case"],
+      ["Illustrator", "Pauline Baynes, in colour"],
+      ["Series", "The Chronicles of Narnia"],
+      ["Pages", "216"],
+      ["Publisher", "HarperCollins, June 2026"],
+      ["ISBN", "9780063516250"]
+    ],
+    "specs_source": "https://www.harpercollins.com/products/the-lion-the-witch-and-the-wardrobe-deluxe-collectors-edition-c-s-lewis"
   }
 ]

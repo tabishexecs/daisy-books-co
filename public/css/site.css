@@ -202,7 +202,7 @@ a.price img.etsy{width:14px;height:14px;margin:0 0 0 2px;vertical-align:-3px}
 #empty{padding:48px 0}
 /* The home page's sections: a heading over two rows of three cards. */
 .shelf+.shelf{margin-top:64px}
-.shelf h2{font-size:24px;line-height:32px;letter-spacing:-.02em;margin-bottom:24px}
+.shelf h2{font-size:28px;line-height:36px;letter-spacing:-.02em;margin-bottom:24px}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item .line{display:block}}
 /* One card per row: photos a little wider than tall, so the cards aren't too long. */
