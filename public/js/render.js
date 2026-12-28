@@ -39,12 +39,13 @@ export const tabsHTML=(tabs,cat)=>tabs.map(t=>`<button aria-pressed="${t===cat}"
 export const shortName=n=>n.replace(/:\s[^:]*$/,'');
 export const editionOf=n=>n.slice(shortName(n).length).replace(/^:\s+/,'');
 export const cardsHTML=(P,list)=>list.map(p=>`<article class="item">${ph(p)}${go(p)}${p.brand?`<p class="small">${esc(p.brand)}</p>`:''}<div class="line"><h3><button type="button" class="open" data-i="${P.indexOf(p)}" aria-haspopup="dialog">${esc(shortName(p.name))}</button></h3>${price(p)}</div></article>`).join('');
-/* The home page's sections, in order. A book joins the first section whose rule it meets and that has room, going by its category
+/* The home page's sections, in order. A book joins the first section whose rule it meets and that has room, going by its kind, category
    and the Format row of its specifications, so new books sort themselves. */
 const spec=(p,name)=>(Array.isArray(p.specs)?p.specs:[]).filter(([k])=>k===name).map(([,v])=>v).join();
 /* A matching set, whose Series row reads "book 2 of 5", is represented by its first book, so it doesn't fill a section. */
 const laterInSet=p=>/book (?!1 )\d+ of \d/.test(spec(p,'Series'));
 const SHELVES=[
+  ['Love Stories',p=>/romance|romantic/i.test(p.kind)],
   ['In a Slipcase',p=>/slipcase/i.test(spec(p,'Format'))],
   ['Foil Covers and Painted Edges',p=>/foil|edges/i.test(spec(p,'Format'))],
   ['Timeless Classics',p=>p.cats.includes('Classics')&&!p.cats.includes('Fantasy')],
