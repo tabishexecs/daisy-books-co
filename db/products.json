@@ -540,5 +540,53 @@
       ["ISBN", "9780008838584"]
     ],
     "specs_source": "https://www.harperreach.com/products/a-dance-with-dragons-a-song-of-ice-and-fire-book-5-george-rr-martin-9780008838584/"
+  },
+  {
+    "slug": "game-of-thrones-illustrated",
+    "name": "A Game of Thrones: 20th Anniversary Illustrated Edition",
+    "brand": "George R.R. Martin",
+    "note": "Hardback with art in every chapter",
+    "kind": "Epic fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "The first book of the fight for the Iron Throne, in an anniversary hardback with full-page art in every chapter.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/game-of-thrones-illustrated.jpg",
+    "url": "https://www.amazon.in/dp/0008228566",
+    "image_inset": true,
+    "featured": false,
+    "position": 24,
+    "specs": [
+      ["Author", "George R.R. Martin"],
+      ["Format", "Illustrated hardback"],
+      ["New in this edition", "Full-page illustrations in every chapter"],
+      ["Series", "A Song of Ice and Fire, book 1"],
+      ["Pages", "896"],
+      ["Publisher", "HarperVoyager, October 2016"],
+      ["ISBN", "9780008228569"]
+    ],
+    "specs_source": "https://lovereading.co.uk/book/9780008228569/isbn/A-Game-of-Thrones-by-George-RR-Martin.html"
+  },
+  {
+    "slug": "dracula-deluxe",
+    "name": "Dracula: Deluxe Hardbound Edition",
+    "brand": "Bram Stoker",
+    "note": "Gothic hardback with gilded edges",
+    "kind": "Gothic horror",
+    "category": "Classics",
+    "price_inr": 0,
+    "why": "The vampire story told through diaries and letters, in a gothic hardback with a golden bat and gilded page edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/dracula-deluxe.jpg",
+    "url": "https://www.amazon.in/dp/9354403786",
+    "image_inset": true,
+    "featured": false,
+    "position": 25,
+    "specs": [
+      ["Author", "Bram Stoker"],
+      ["Format", "Hardback, gilded edges, designed endpapers"],
+      ["Pages", "440"],
+      ["Publisher", "Fingerprint, March 2022"],
+      ["ISBN", "9789354403781"]
+    ],
+    "specs_source": "https://www.abebooks.com/9789354403781/Dracula-Deluxe-Hardbound-Edition-Bram-9354403786/plp"
   }
 ]
