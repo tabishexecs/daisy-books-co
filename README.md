@@ -62,7 +62,7 @@ Products whose `url` goes to Amazon follow the Amazon Associates terms:
 
 ## Etsy links
 
-Products whose `url` goes to Etsy show "on Etsy" instead of `price_inr`, because handmade prices change and items sell out. The column still needs a value (use 0), but visitors never see it. Get the maker's permission before using their photo or design.
+Products whose `url` goes to Etsy show "on" and the small Etsy logo (`public/images/etsy.png`) instead of `price_inr`, because handmade prices change and items sell out. The column still needs a value (use 0), but visitors never see it. Get the maker's permission before using their photo or design.
 
 ## Adding specifications
 
