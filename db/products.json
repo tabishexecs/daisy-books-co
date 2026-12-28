@@ -147,5 +147,31 @@
       ["ISBN", "9789370898998"]
     ],
     "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789370898998"
+  },
+  {
+    "slug": "little-prince-80th-anniversary",
+    "name": "The Little Prince: 80th Anniversary Edition",
+    "brand": "Antoine de Saint-Exupéry",
+    "note": "Clothbound hardback in a slipcase",
+    "kind": "Children's classic",
+    "category": "Classics",
+    "price_inr": 0,
+    "why": "The story of a stranded pilot and a boy from a tiny planet, in a clothbound hardback with its own slipcase.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/little-prince-80th-anniversary.jpg",
+    "url": "https://www.amazon.in/dp/0008589615",
+    "image_inset": true,
+    "featured": false,
+    "position": 7,
+    "specs": [
+      ["Author", "Antoine de Saint-Exupéry"],
+      ["Translator", "Katherine Woods"],
+      ["Format", "Clothbound hardback in a slipcase"],
+      ["Pages", "112"],
+      ["Size", "18.3 × 22.6 cm"],
+      ["Weight", "724 g"],
+      ["Publisher", "Farshore, September 2023"],
+      ["ISBN", "9780008589615"]
+    ],
+    "specs_source": "https://harpercollins.com.au/products/9780008589615"
   }
 ]
