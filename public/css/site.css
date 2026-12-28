@@ -241,6 +241,8 @@ a.price img.etsy{width:14px;height:14px;margin:0 0 0 2px;vertical-align:-3px}
 .pill{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:4px 4px 4px 16px}
 .pill:focus-within{box-shadow:0 0 0 1px var(--ink)}
 .pill input{flex:1;min-width:0;border:0;background:none;padding:6px 0;outline:none}
+/* The sign-up form's field for catching bots: out of sight, and skipped by keyboards and screen readers. */
+.pill .trap{position:absolute;left:-9999px}
 .pill button{border-radius:999px;padding:6px 12px;font-weight:450}
 .thumbs{overflow:hidden;flex:none}
 .thumbs div{display:flex;width:max-content;animation:marquee 33s linear infinite}

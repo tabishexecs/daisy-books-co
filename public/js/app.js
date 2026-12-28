@@ -115,8 +115,22 @@ $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.cat;draw()}};
 $('q').oninput=draw;
 $('searchX').onclick=()=>{closeSearch();$('openSearch').focus()};
-const NOPE="Sign-up isn't connected yet, so your email wasn't saved.";
-$('form').onsubmit=e=>{e.preventDefault();$('msg').textContent=NOPE};
+/* Newsletter sign-up, saved by api/subscribe.js. */
+const SIGNED={subscribed:"Thank you. You're on the list.",unsubscribed:"This address unsubscribed earlier, so it wasn't added again."};
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const button=$('form').querySelector('button');
+  if(button.disabled)return;
+  button.disabled=true;$('msg').textContent='Saving…';
+  let text="Something went wrong, so your email wasn't saved. Please try again later.";
+  try{
+    const r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value,website:$('website').value})});
+    const d=await r.json();
+    text=(r.ok?SIGNED[d.status]:d.error)||text;
+    if(r.ok)$('email').value='';
+  }catch(err){}
+  $('msg').textContent=text;button.disabled=false;
+};
 /* The strip above the footer, spelled out with the products. Redrawn only when the width changes. */
 let stripWidth=0;
 function dissolve(){const c=$('dissolve');stripWidth=c.clientWidth;drawDissolve(c,spelled())}
