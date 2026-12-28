@@ -1,4 +1,4 @@
-import {esc,link,isAmazon,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,thumbsHTML,shortName,editionOf} from './render.js';
+import {esc,link,isAmazon,priceShop,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,thumbsHTML,shortName,editionOf} from './render.js';
 import {drawDissolve,clearDissolve} from './dissolve.js';
 const $=id=>document.getElementById(id);
 /* Products arrive inside the page (see lib/page.js), or else from /api/products (see api/products.js). */
@@ -75,7 +75,7 @@ function openProduct(p){
   $('detailBody').innerHTML=`<div class="sum">
 <div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>
 <div class="what"><div class="name"><h2 id="detailTitle">${esc(shortName(p.name))}</h2><p class="mute" id="detailWhy">${esc(p.why||p.note||'')}</p></div>
-<div class="buy">${p.url?`<a class="shop" ${link(p)}>${isAmazon(p.url)?'Buy on Amazon':'Buy'} ${ARROW}</a>${isAmazon(p.url)?`<p class="small mute">${DISCLOSURE}</p>`:''}`:`<span class="shop" aria-disabled="true">Buy ${ARROW}</span>`}</div></div></div>
+<div class="buy">${p.url?`<a class="shop" ${link(p)}>${priceShop(p.url)?'Buy on '+priceShop(p.url):'Buy'} ${ARROW}</a>${isAmazon(p.url)?`<p class="small mute">${DISCLOSURE}</p>`:''}`:`<span class="shop" aria-disabled="true">Buy ${ARROW}</span>`}</div></div></div>
 <dl class="specs">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${creditHTML(p.credit)}`;
   swipeSpecs();
   $('detailBody').parentElement.scrollTop=0;

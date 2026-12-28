@@ -190,7 +190,7 @@ header.searching~main .bar{display:none}
 .item .go{z-index:1}
 .item a.price{position:relative;z-index:1}
 /* "on" + the small Amazon logo. The smile hangs below the line, so the "a" sits level with the text. */
-a.price:has(img){text-decoration:none}
+a.price{text-decoration:none}
 a.price img{display:inline-block;width:16px;height:16px;margin:-2px 0 -4px 1px;vertical-align:-.3px}
 .item p+.line{margin-top:4px}
 .item p{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
