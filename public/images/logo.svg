@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201 119">
-  <!-- An H with a round hole through its bar, turned on its side: a level block, a notch in each end and the hole in the middle. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 288">
+  <!-- A five-petal flower, tilted, with an oval hole through its middle, in the same fire gradient as the Pick of the Month badge (SEAL in render.js). -->
   <defs>
-    <linearGradient id="black" gradientUnits="userSpaceOnUse" x1="20" y1="140" x2="181" y2="-21"><stop stop-color="#707070"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <radialGradient id="fire" cx=".5" cy="1" r="1.05"><stop stop-color="#ffc23a"/><stop offset=".25" stop-color="#ff8f1f"/><stop offset=".52" stop-color="#f9561a"/><stop offset="1" stop-color="#d3220f"/></radialGradient>
   </defs>
-  <path fill="url(#black)" fill-rule="evenodd" d="M0 0H201V24.5L175.5 29C158.5 32 151 44.5 151 59.5S158.5 87 175.5 90L201 94.5V119H0V94.5L25.5 90C42.5 87 50 74.5 50 59.5S42.5 32 25.5 29L0 24.5ZM100.5 34a25.5 25.5 0 1 0 0 51a25.5 25.5 0 1 0 0-51Z"/>
+  <path fill="url(#fire)" fill-rule="evenodd" d="M101 90C94 77 92 61 94 44C98 24 124 0 167 0C186 0 204 4 220 11C243 21 254 38 252 62C263 43 276 30 290 30C323 30 351 62 348 103C346 125 321 141 285 144C310 146 332 153 336 165C344 188 337 223 292 246C272 256 252 260 238 260C220 260 208 251 207 235C206 265 182 288 140 288C120 288 94 282 72 273C53 265 44 255 44 245C44 232 59 217 81 208C30 214 0 200 0 167C0 152 6 134 15 116C31 84 60 71 101 90ZM131 161a47.5 24 -18.5 1 0 90 -30a47.5 24 -18.5 1 0 -90 30Z"/>
 </svg>
