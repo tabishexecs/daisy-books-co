@@ -39,21 +39,21 @@ export const tabsHTML=(tabs,cat)=>tabs.map(t=>`<button aria-pressed="${t===cat}"
 export const shortName=n=>n.replace(/:\s[^:]*$/,'');
 export const editionOf=n=>n.slice(shortName(n).length).replace(/^:\s+/,'');
 export const cardsHTML=(P,list)=>list.map(p=>`<article class="item">${ph(p)}${go(p)}${p.brand?`<p class="small">${esc(p.brand)}</p>`:''}<div class="line"><h3><button type="button" class="open" data-i="${P.indexOf(p)}" aria-haspopup="dialog">${esc(shortName(p.name))}</button></h3>${price(p)}</div></article>`).join('');
-/* The home page's sections, in order. A book joins every section whose rule it meets, going by its category and the Format row
-   of its specifications, so new books sort themselves. */
-const format=p=>(Array.isArray(p.specs)?p.specs:[]).filter(([k])=>k==='Format').map(([,v])=>v).join();
+/* The home page's sections, in order. A book joins the first section whose rule it meets and that has room, going by its category
+   and the Format row of its specifications, so new books sort themselves. */
+const spec=(p,name)=>(Array.isArray(p.specs)?p.specs:[]).filter(([k])=>k===name).map(([,v])=>v).join();
+/* A matching set, whose Series row reads "book 2 of 5", is represented by its first book, so it doesn't fill a section. */
+const laterInSet=p=>/book (?!1 )\d+ of \d/.test(spec(p,'Series'));
 const SHELVES=[
-  ['Foil covers and painted edges',p=>/foil|edges/i.test(format(p))],
+  ['Foil covers and painted edges',p=>/foil|edges/i.test(spec(p,'Format'))],
   ['Timeless classics',p=>p.cats.includes('Classics')&&!p.cats.includes('Fantasy')],
   ['Into other worlds',p=>p.cats.includes('Fantasy')],
 ];
 /* Six books make two rows of three. The newest come first, so a new book is never the one left out. The featured pick is already
-   at the top of the page. Within a section, books not yet shown further up lead, so two sections don't open with the same one.
-   A section with no books isn't shown. */
+   at the top of the page. A section with no books isn't shown. */
 export const shelvesHTML=(P,f)=>{const shown=new Set();return P.length<2?'':SHELVES.map(([title,has],i)=>{
-  const six=P.filter(p=>p!==f&&has(p)).reverse().slice(0,6);
-  const list=[...six.filter(p=>!shown.has(p)),...six.filter(p=>shown.has(p))];
-  six.forEach(p=>shown.add(p));
+  const list=P.filter(p=>p!==f&&!shown.has(p)&&!laterInSet(p)&&has(p)).reverse().slice(0,6);
+  list.forEach(p=>shown.add(p));
   return list.length?`<section class="shelf" aria-labelledby="shelf${i}"><h2 id="shelf${i}">${title}</h2><div class="row">${cardsHTML(P,list)}</div></section>`:'';
 }).join('')};
 /* Marquee: eight tiles, all with a photo (an empty tile looks broken). With fewer than eight photos they repeat to fill
