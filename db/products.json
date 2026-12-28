@@ -934,5 +934,89 @@
       ["Maker", "The Tale Archivist, Greece"]
     ],
     "specs_source": "https://www.etsy.com/in-en/listing/4451238722/the-book-thief-rebind-clothbound-special"
+  },
+  {
+    "slug": "chamber-of-secrets-handmade",
+    "name": "Harry Potter and the Chamber of Secrets: Handmade Special Edition",
+    "brand": "J.K. Rowling",
+    "note": "Bound by hand in red, navy and gold",
+    "kind": "Children's fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "Harry's second year at Hogwarts, bound by hand in red cloth with navy diamonds and a gold frame.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/chamber-of-secrets-handmade.jpg",
+    "image_credit": {
+      "author": "Landings Lodge Bindery",
+      "source": "https://www.etsy.com/in-en/listing/4646276051/special-edition-custom-handbound-harry",
+      "changes": "straightened and cropped to the front cover"
+    },
+    "url": "https://www.etsy.com/in-en/listing/4646276051/special-edition-custom-handbound-harry",
+    "image_inset": true,
+    "featured": false,
+    "position": 45,
+    "specs": [
+      ["Author", "J.K. Rowling"],
+      ["Format", "Handmade hardback, red cloth, navy and gold cover design"],
+      ["Series", "Harry Potter, book 2"],
+      ["Size", "13 × 20 cm"],
+      ["Maker", "Landings Lodge Bindery"]
+    ],
+    "specs_source": "https://www.etsy.com/in-en/listing/4646276051/special-edition-custom-handbound-harry"
+  },
+  {
+    "slug": "wuthering-heights-handmade",
+    "name": "Wuthering Heights: Handmade Clothbound Edition",
+    "brand": "Emily Brontë",
+    "note": "One of a kind, bound by hand in teal cloth",
+    "kind": "Classic literature",
+    "category": "Classics",
+    "price_inr": 0,
+    "why": "Heathcliff and Cathy's story, bound by hand in teal cloth with a bare tree in bronze-gold foil.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/wuthering-heights-handmade.jpg",
+    "image_credit": {
+      "author": "Hoshen Bindery",
+      "source": "https://www.etsy.com/in-en/listing/4636428492/wuthering-heights-special-edition",
+      "changes": "straightened and cropped to the front cover"
+    },
+    "url": "https://www.etsy.com/in-en/listing/4636428492/wuthering-heights-special-edition",
+    "image_inset": true,
+    "featured": false,
+    "position": 46,
+    "specs": [
+      ["Author", "Emily Brontë"],
+      ["Format", "Handmade clothbound hardback, teal cloth, bronze-gold foil, ribbon"],
+      ["New in this edition", "Original cover design, pencil-drawn endpapers"],
+      ["Size", "11.5 × 18.5 cm"],
+      ["Availability", "One of a kind"],
+      ["Maker", "Hoshen Bindery"]
+    ],
+    "specs_source": "https://www.etsy.com/in-en/listing/4636428492/wuthering-heights-special-edition"
+  },
+  {
+    "slug": "hitchhikers-guide-handmade",
+    "name": "The Ultimate Hitchhiker's Guide to the Galaxy: Handmade Clothbound Edition",
+    "brand": "Douglas Adams",
+    "note": "Rebound by hand in violet cloth",
+    "kind": "Comic science fiction",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "The complete Hitchhiker's saga in one book, rebound by hand in violet cloth with two starry whales.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/hitchhikers-guide-handmade.jpg",
+    "image_credit": {
+      "author": "Reincarna Books",
+      "source": "https://www.etsy.com/in-en/listing/4443619000/the-ultimate-hitchhikers-guide-to-the",
+      "changes": "straightened and cropped to the front cover"
+    },
+    "url": "https://www.etsy.com/in-en/listing/4443619000/the-ultimate-hitchhikers-guide-to-the",
+    "image_inset": true,
+    "featured": false,
+    "position": 47,
+    "specs": [
+      ["Author", "Douglas Adams"],
+      ["Format", "Handmade clothbound hardback, violet cotton cloth, gold and pink cover design"],
+      ["Contents", "The complete Hitchhiker's saga"],
+      ["Maker", "Reincarna Books"]
+    ],
+    "specs_source": "https://www.etsy.com/in-en/listing/4443619000/the-ultimate-hitchhikers-guide-to-the"
   }
 ]
