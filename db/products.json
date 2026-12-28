@@ -1018,5 +1018,35 @@
       ["Maker", "Reincarna Books"]
     ],
     "specs_source": "https://www.etsy.com/in-en/listing/4443619000/the-ultimate-hitchhikers-guide-to-the"
+  },
+  {
+    "slug": "red-queen-collectors",
+    "name": "Red Queen: Collector's Edition",
+    "brand": "Victoria Aveyard",
+    "note": "Sprayed edges and colour fan art",
+    "kind": "Young adult fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "A girl with red blood finds she has the powers of the silver-blooded elite, in a hardback with sprayed edges and colour fan art.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/red-queen-collectors.jpg",
+    "image_credit": {
+      "author": "HarperCollins",
+      "source": "https://www.harpercollins.ca/9780062840004/red-queen-collectors-edition/",
+      "changes": "resized"
+    },
+    "url": "https://www.amazon.in/dp/0062840002",
+    "image_inset": true,
+    "featured": false,
+    "position": 48,
+    "specs": [
+      ["Author", "Victoria Aveyard"],
+      ["Format", "Hardback, sprayed edges, printed case"],
+      ["New in this edition", "Colour fan art, behind the scenes of the Scarlet Guard"],
+      ["Series", "Red Queen, book 1"],
+      ["Pages", "416"],
+      ["Publisher", "HarperTeen, October 2017"],
+      ["ISBN", "9780062840004"]
+    ],
+    "specs_source": "https://www.harpercollins.ca/9780062840004/red-queen-collectors-edition/"
   }
 ]
