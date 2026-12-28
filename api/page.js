@@ -17,3 +17,9 @@ export async function GET() {
     },
   });
 }
+
+// HEAD /: the same answer without the page itself. Link checkers use it to ask whether the site is up.
+export async function HEAD() {
+  const { status, headers } = await GET();
+  return new Response(null, { status, headers });
+}

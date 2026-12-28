@@ -34,6 +34,7 @@ const types = {
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml',
 };
 
 // Live reload, local only: each open page keeps a connection to /__reload. A change to the styles, images
