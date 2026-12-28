@@ -13,6 +13,7 @@ public/               Served as-is (no build step)
   fonts/  images/     Fonts and logo
 api/page.js           The home page (/), with products already in it
 api/products.js       Published products as JSON, for when the page arrives without them
+api/subscribe.js      Saves newsletter sign-ups to Resend
 lib/                  The database query and the page builder, shared by the two above
 db/schema.sql         The products table
 db/products.json      Starting product list, loaded by the seed script
@@ -112,6 +113,19 @@ For a Creative Commons photo, fill in `image_credit` too. The details window sho
 An edited CC BY-SA photo stays under the same licence. When you swap a photo, update or clear its credit.
 
 Photos on a white or plain background look best, since cards are white.
+
+## Newsletter
+
+The form at the bottom of the page saves each email as a contact in [Resend](https://resend.com/audience). Nothing is stored in the database. Someone who unsubscribed isn't added again by the form; to add them back, change their status in Resend.
+
+It uses two environment variables, set in Vercel under **Settings → Environment Variables**. Redeploy after changing them.
+
+| Variable | What it is |
+| --- | --- |
+| `RESEND_API_KEY` | **Required.** A Resend API key with full access. Keep it secret |
+| `RESEND_SEGMENT_ID` | The id of the Resend segment new sign-ups join. Resend sends newsletters to a segment, so without this you add contacts to one by hand before sending |
+
+Put Resend's unsubscribe link in every newsletter. The form doesn't work in `npm run serve`, which never saves anything.
 
 ## For developers
 
