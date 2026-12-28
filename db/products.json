@@ -274,5 +274,28 @@
       ["ISBN", "9781250438843"]
     ],
     "specs_source": "https://bookpal.com/heartless-deluxe-edition-9781250438843-9781250438843"
+  },
+  {
+    "slug": "book-thief-collectors",
+    "name": "The Book Thief: Exclusive Collector's Edition",
+    "brand": "Markus Zusak",
+    "note": "Hardback with flame-patterned page edges",
+    "kind": "Historical novel",
+    "category": "Classics",
+    "price_inr": 1499,
+    "why": "The story of a girl who steals books in Nazi Germany, narrated by Death, in a hardback with flames across its page edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/book-thief-collectors-cover.jpg",
+    "url": "https://www.amazon.in/dp/1529988543",
+    "image_inset": true,
+    "featured": false,
+    "position": 13,
+    "specs": [
+      ["Author", "Markus Zusak"],
+      ["Format", "Hardback, gold foil details, sprayed and stencilled edges"],
+      ["Pages", "560"],
+      ["Publisher", "Penguin Random House UK, October 2025"],
+      ["ISBN", "9781529988543"]
+    ],
+    "specs_source": "https://www.penguin.co.in/book/the-book-thief-exclusive-hardback-collectors-edition-sprayed-and-stenciled-edges-gold-foil-details-and-premium-gift-packaging/"
   }
 ]
