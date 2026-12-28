@@ -46,6 +46,7 @@ const spec=(p,name)=>(Array.isArray(p.specs)?p.specs:[]).filter(([k])=>k===name)
 const laterInSet=p=>/book (?!1 )\d+ of \d/.test(spec(p,'Series'));
 const SHELVES=[
   ['Love Stories',p=>/romance|romantic/i.test(p.kind)],
+  ['Made by Hand',p=>/handmade/i.test(spec(p,'Format'))],
   ['In a Slipcase',p=>/slipcase/i.test(spec(p,'Format'))],
   ['Foil Covers and Painted Edges',p=>/foil|edges/i.test(spec(p,'Format'))],
   ['Timeless Classics',p=>p.cats.includes('Classics')&&!p.cats.includes('Fantasy')],
