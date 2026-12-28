@@ -77,27 +77,30 @@
     "specs_source": "https://theportobellobookshop.com/9780008471286"
   },
   {
-    "slug": "sherlock-holmes-novels-deluxe",
-    "name": "The Complete Novels of Sherlock Holmes: Deluxe Hardbound Edition",
+    "slug": "sherlock-holmes-museum-collection",
+    "name": "The Complete Sherlock Holmes Collection: Sherlock Holmes Museum Edition",
     "brand": "Arthur Conan Doyle",
-    "note": "All four Holmes novels in one hardback",
-    "kind": "Detective novels",
+    "note": "Every novel and story in one hardback",
+    "kind": "Detective stories",
     "category": "Classics, Mystery",
-    "price_inr": 799,
-    "why": "All four Sherlock Holmes novels together in one deluxe hardback.",
-    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/sherlock-holmes-novels-deluxe.png",
-    "url": "https://www.amazon.in/dp/9387779688",
+    "price_inr": 0,
+    "why": "Every Sherlock Holmes novel and short story in one hardback, made with the Sherlock Holmes Museum in London.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/sherlock-holmes-museum-collection.jpg",
+    "url": "https://www.amazon.in/dp/1802792546",
     "image_inset": true,
     "featured": false,
     "position": 4,
     "specs": [
       ["Author", "Arthur Conan Doyle"],
       ["Format", "Hardback"],
-      ["Pages", "632"],
-      ["Publisher", "Fingerprint, 2018"],
-      ["ISBN", "9789387779686"]
+      ["Books included", "All 4 novels and 56 short stories"],
+      ["Pages", "1,096"],
+      ["Size", "16.4 × 23.4 × 5.6 cm"],
+      ["Weight", "1.44 kg"],
+      ["Publisher", "Welbeck, November 2022"],
+      ["ISBN", "9781802792546"]
     ],
-    "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789387779686"
+    "specs_source": "https://www.hachette.co.uk/titles/arthur-conan-doyle/the-complete-sherlock-holmes-collection/9781802792546/"
   },
   {
     "slug": "virginia-woolf-greatest-works-deluxe",
@@ -123,30 +126,6 @@
       ["ISBN", "9789358561128"]
     ],
     "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789358561128"
-  },
-  {
-    "slug": "metamorphosis-deluxe",
-    "name": "Metamorphosis: Deluxe Hardbound Edition",
-    "brand": "Franz Kafka",
-    "note": "Kafka's best-known story in hardback",
-    "kind": "Classic literature",
-    "category": "Classics",
-    "price_inr": 399,
-    "why": "Kafka's strange, short classic about a man who wakes up as an insect, in a deluxe hardback.",
-    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/metamorphosis-deluxe.jpg",
-    "url": "https://www.amazon.in/dp/9370898999",
-    "image_inset": true,
-    "featured": false,
-    "position": 6,
-    "specs": [
-      ["Author", "Franz Kafka"],
-      ["Format", "Hardback"],
-      ["Pages", "96"],
-      ["Size", "14 × 21.6 cm"],
-      ["Publisher", "Fingerprint, 2025"],
-      ["ISBN", "9789370898998"]
-    ],
-    "specs_source": "https://www.penguinrandomhouse.com/search/site?q=9789370898998"
   },
   {
     "slug": "little-prince-80th-anniversary",
@@ -221,5 +200,79 @@
       ["Books included", "The Hunger Games, Catching Fire, Mockingjay"]
     ],
     "specs_source": "https://www.etsy.com/in-en/listing/1608543214/hunger-games-omnibus-handmade-rebound"
+  },
+  {
+    "slug": "war-and-peace-chartwell-deluxe",
+    "name": "War and Peace: Chartwell Deluxe Edition",
+    "brand": "Leo Tolstoy",
+    "note": "Embossed hardback with foil accents",
+    "kind": "Classic literature",
+    "category": "Classics",
+    "price_inr": 1136,
+    "why": "Tolstoy's novel of Russian families during the Napoleonic wars, in an embossed hardback with foil accents.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/war-and-peace-chartwell-deluxe.jpg",
+    "url": "https://www.sapnaonline.com/books/war-peace-leo-tolstoy-0785850007-9780785850007",
+    "image_inset": true,
+    "featured": false,
+    "position": 10,
+    "specs": [
+      ["Author", "Leo Tolstoy"],
+      ["Format", "Hardback, embossed cover with foil accents"],
+      ["Series", "Chartwell Deluxe Editions"],
+      ["Pages", "1,500"],
+      ["Size", "14.6 × 19.1 cm"],
+      ["Publisher", "Chartwell Books, December 2026"],
+      ["ISBN", "9780785850007"]
+    ],
+    "specs_source": "https://www.quarto.com/books/9780785850007/war-and-peace"
+  },
+  {
+    "slug": "hunger-games-collectors",
+    "name": "The Hunger Games: Collector's Edition",
+    "brand": "Suzanne Collins",
+    "note": "Foil hardback in a die-cut slipcase",
+    "kind": "Young adult dystopia",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "The first Hunger Games book, in a foil hardback with stencilled edges and its own die-cut slipcase.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/hunger-games-collectors.jpg",
+    "url": "https://www.amazon.in/dp/B0GYFXRHZZ",
+    "image_inset": true,
+    "featured": false,
+    "position": 11,
+    "specs": [
+      ["Author", "Suzanne Collins"],
+      ["Format", "Hardback in a die-cut slipcase, foil cover, stencilled edges, ribbon"],
+      ["New in this edition", "New art, illustrated endpapers, District 12 family tree, Q&A with the author"],
+      ["Series", "The Hunger Games, book 1"],
+      ["Pages", "400"],
+      ["Publisher", "Scholastic Press, November 2026"],
+      ["ISBN", "9798225093815"]
+    ],
+    "specs_source": "https://www.ecampus.com/hunger-games-collectors-edition-hunger/bk/9798225093815"
+  },
+  {
+    "slug": "heartless-deluxe",
+    "name": "Heartless: Deluxe Edition",
+    "brand": "Marissa Meyer",
+    "note": "Hardback with patterned page edges",
+    "kind": "Young adult fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "The story of the Queen of Hearts before Wonderland feared her, in a hardback with red and black patterned page edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/heartless-deluxe.jpg",
+    "url": "https://www.amazon.in/dp/1250438845",
+    "image_inset": true,
+    "featured": false,
+    "position": 12,
+    "specs": [
+      ["Author", "Marissa Meyer"],
+      ["Format", "Hardback, stained and patterned edges"],
+      ["New in this edition", "New cover, letter from the author, recipe, lyrics from Heartless: The Musical"],
+      ["Pages", "480"],
+      ["Publisher", "Feiwel & Friends, November 2026"],
+      ["ISBN", "9781250438843"]
+    ],
+    "specs_source": "https://bookpal.com/heartless-deluxe-edition-9781250438843-9781250438843"
   }
 ]
