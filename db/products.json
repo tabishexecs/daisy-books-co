@@ -1108,5 +1108,30 @@
       ["ISBN", "9788194898832"]
     ],
     "specs_source": "https://www.penguinrandomhouse.com/books/831540/greatest-comedies-of-shakespeare-deluxe-hardbound-edition-by-william-shakespeare/9788194898832/"
+  },
+  {
+    "slug": "knight-of-the-seven-kingdoms",
+    "name": "A Knight of the Seven Kingdoms: Collector's Edition",
+    "brand": "George R.R. Martin",
+    "note": "Illustrated hardback",
+    "kind": "Epic fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "Three tales of a wandering knight and his young squire, set before A Game of Thrones, in an illustrated hardback with dragons and swords on the cover.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/knight-of-the-seven-kingdoms.jpg",
+    "url": "https://www.amazon.in/dp/0008813582",
+    "image_inset": true,
+    "featured": false,
+    "position": 51,
+    "specs": [
+      ["Author", "George R.R. Martin"],
+      ["Illustrator", "Gary Gianni"],
+      ["Format", "Hardback, more than 160 illustrations"],
+      ["Series", "Prequel to A Song of Ice and Fire"],
+      ["Pages", "368"],
+      ["Publisher", "HarperVoyager, December 2025"],
+      ["ISBN", "9780008813581"]
+    ],
+    "specs_source": "https://www.harperreach.com/products/a-knight-of-the-seven-kingdoms-collectors-edition-george-rr-martin-9780008813581/"
   }
 ]
