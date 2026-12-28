@@ -21,11 +21,11 @@ scripts/seed.mjs      Creates the table and loads db/products.json
 
 The home page is built on each request (and cached, see below), so visitors see products as soon as the page appears, without waiting for a second request. If the database can't be reached, the page is sent without products and the browser asks `/api/products` itself.
 
-The database (`greatvalue-db`, Neon Free plan) was created through Vercel's Neon integration, so Vercel sets `DATABASE_URL` for the site automatically. The page and the API response are cached for 5 minutes, so edits show up on the site within a few minutes.
+The database (`daisy-books-db`, Neon Free plan) was created through Vercel's Neon integration, so Vercel sets `DATABASE_URL` for the site automatically. The page and the API response are cached for 5 minutes, so edits show up on the site within a few minutes.
 
 ## Editing products
 
-Open the database from Vercel: **Storage → greatvalue-db → Open in Neon → Tables → products**. You can edit cells, add rows, and delete rows there.
+Open the database from Vercel: **Storage → daisy-books-db → Open in Neon → Tables → products**. You can edit cells, add rows, and delete rows there.
 
 | Column | What it is |
 | --- | --- |
@@ -78,9 +78,9 @@ In `db/products.json`, `npm run db:seed` only loads `specs` for products that al
 
 ## Adding a photo
 
-Photos are kept in Vercel Blob (`greatvalue-images`), not in the code, so adding one needs no redeploy.
+Photos are kept in Vercel Blob (`daisy-books-images`), not in the code, so adding one needs no redeploy.
 
-1. In Vercel, open **Storage → greatvalue-images** and upload the photo, ideally into the `products/` folder.
+1. In Vercel, open **Storage → daisy-books-images** and upload the photo, ideally into the `products/` folder.
 2. Copy the file's URL. It looks like `https://….public.blob.vercel-storage.com/products/name.jpg`.
 3. Paste it into the product's `image` column in Neon.
 
