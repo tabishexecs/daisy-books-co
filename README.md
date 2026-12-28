@@ -52,6 +52,7 @@ Discover shows the featured pick, then sections of up to six books, newest (high
 
 | Section | Which books |
 | --- | --- |
+| Love Stories | `kind` mentions "romance" or "romantic" |
 | In a Slipcase | `Format` in `specs` mentions "slipcase" |
 | Foil Covers and Painted Edges | `Format` in `specs` mentions "foil" or "edges" |
 | Timeless Classics | `category` includes Classics but not Fantasy |
