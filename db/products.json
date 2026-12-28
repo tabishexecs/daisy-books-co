@@ -907,5 +907,32 @@
       ["ISBN", "9781510107038"]
     ],
     "specs_source": "https://www.hachette.co.uk/titles/leigh-bardugo/crooked-kingdom-collectors-edition/9781510107038/"
+  },
+  {
+    "slug": "book-thief-clothbound",
+    "name": "The Book Thief: Handmade Clothbound Edition",
+    "brand": "Markus Zusak",
+    "note": "Bound by hand in grey cloth",
+    "kind": "Historical novel",
+    "category": "Classics",
+    "price_inr": 0,
+    "why": "The story of a girl who steals books in Nazi Germany, narrated by Death, bound by hand in grey cloth with a skull on the cover.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/book-thief-clothbound.jpg",
+    "image_credit": {
+      "author": "The Tale Archivist",
+      "source": "https://www.etsy.com/in-en/listing/4451238722/the-book-thief-rebind-clothbound-special",
+      "changes": "straightened and cropped to the front cover"
+    },
+    "url": "https://www.etsy.com/in-en/listing/4451238722/the-book-thief-rebind-clothbound-special",
+    "image_inset": true,
+    "featured": false,
+    "position": 44,
+    "specs": [
+      ["Author", "Markus Zusak"],
+      ["Format", "Handmade clothbound hardback, grey cloth, black endpapers"],
+      ["Availability", "Made to order"],
+      ["Maker", "The Tale Archivist, Greece"]
+    ],
+    "specs_source": "https://www.etsy.com/in-en/listing/4451238722/the-book-thief-rebind-clothbound-special"
   }
 ]
