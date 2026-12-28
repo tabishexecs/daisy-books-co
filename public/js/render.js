@@ -45,10 +45,10 @@ const spec=(p,name)=>(Array.isArray(p.specs)?p.specs:[]).filter(([k])=>k===name)
 /* A matching set, whose Series row reads "book 2 of 5", is represented by its first book, so it doesn't fill a section. */
 const laterInSet=p=>/book (?!1 )\d+ of \d/.test(spec(p,'Series'));
 const SHELVES=[
-  ['In a slipcase',p=>/slipcase/i.test(spec(p,'Format'))],
-  ['Foil covers and painted edges',p=>/foil|edges/i.test(spec(p,'Format'))],
-  ['Timeless classics',p=>p.cats.includes('Classics')&&!p.cats.includes('Fantasy')],
-  ['Into other worlds',p=>p.cats.includes('Fantasy')],
+  ['In a Slipcase',p=>/slipcase/i.test(spec(p,'Format'))],
+  ['Foil Covers and Painted Edges',p=>/foil|edges/i.test(spec(p,'Format'))],
+  ['Timeless Classics',p=>p.cats.includes('Classics')&&!p.cats.includes('Fantasy')],
+  ['Into Other Worlds',p=>p.cats.includes('Fantasy')],
 ];
 /* Six books make two rows of three. The newest come first, so a new book is never the one left out. The featured pick is already
    at the top of the page. A section with no books isn't shown. */
