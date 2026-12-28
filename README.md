@@ -52,6 +52,7 @@ Discover shows the featured pick, then sections of up to six books, newest (high
 
 | Section | Which books |
 | --- | --- |
+| In a slipcase | `Format` in `specs` mentions "slipcase" |
 | Foil covers and painted edges | `Format` in `specs` mentions "foil" or "edges" |
 | Timeless classics | `category` includes Classics but not Fantasy |
 | Into other worlds | `category` includes Fantasy |
