@@ -173,5 +173,53 @@
       ["ISBN", "9780008589615"]
     ],
     "specs_source": "https://harpercollins.com.au/products/9780008589615"
+  },
+  {
+    "slug": "sunrise-on-the-reaping-collectors",
+    "name": "Sunrise on the Reaping: Collector's Edition",
+    "brand": "Suzanne Collins",
+    "note": "Hunger Games hardback with stencilled edges",
+    "kind": "Young adult dystopia",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "Haymitch's story from the Hunger Games series, in a hardback with a foil cover and stencilled page edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/sunrise-on-the-reaping-collectors.jpg",
+    "url": "https://www.amazon.in/dp/B0F9B4G2CW",
+    "image_inset": true,
+    "featured": false,
+    "position": 8,
+    "specs": [
+      ["Author", "Suzanne Collins"],
+      ["Format", "Hardback, foil cover, stencilled edges"],
+      ["New in this edition", "New cover art, colour endpapers, exclusive back matter"],
+      ["Series", "The Hunger Games, book 5"],
+      ["Pages", "400"],
+      ["Size", "14 × 21 cm"],
+      ["Publisher", "Scholastic, November 2025"],
+      ["ISBN", "9798225019280"]
+    ],
+    "specs_source": "https://www.scholastic.ca/our-books/book/sunrise-on-the-reaping-collectors-gift-edition-the-hunger-games-9798225019280"
+  },
+  {
+    "slug": "hunger-games-trilogy-handmade",
+    "name": "The Hunger Games Trilogy: Handmade Rebound Edition",
+    "brand": "Suzanne Collins",
+    "note": "All three books, rebound by hand",
+    "kind": "Young adult dystopia",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "The first three Hunger Games books in one volume, rebound by hand with a black and gold cover.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/hunger-games-trilogy-handmade.jpg",
+    "image_credit": { "author": "the maker on Etsy", "source": "https://www.etsy.com/in-en/listing/1608543214/hunger-games-omnibus-handmade-rebound", "changes": "cover redrawn from their photo" },
+    "url": "https://www.etsy.com/in-en/listing/1608543214/hunger-games-omnibus-handmade-rebound",
+    "image_inset": true,
+    "featured": false,
+    "position": 9,
+    "specs": [
+      ["Author", "Suzanne Collins"],
+      ["Format", "Handmade rebound omnibus, foil cover"],
+      ["Books included", "The Hunger Games, Catching Fire, Mockingjay"]
+    ],
+    "specs_source": "https://www.etsy.com/in-en/listing/1608543214/hunger-games-omnibus-handmade-rebound"
   }
 ]
