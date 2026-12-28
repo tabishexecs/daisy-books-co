@@ -46,6 +46,18 @@ Open the database from Vercel: **Storage → daisy-books-db → Open in Neon →
 | `specs` | Specifications in the details window, as `[["Weight", "150 g"], ...]`. See [Adding specifications](#adding-specifications) |
 | `specs_source` | The maker's page the specifications came from |
 
+### Sections on Discover
+
+Discover shows the featured pick, then sections of up to six books, newest (highest `position`) first. Books sort themselves into sections, and can be in more than one:
+
+| Section | Which books |
+| --- | --- |
+| Foil covers and painted edges | `Format` in `specs` mentions "foil" or "edges" |
+| Timeless classics | `category` includes Classics but not Fantasy |
+| Into other worlds | `category` includes Fantasy |
+
+A book that fits none of them is still in the Catalogue. To change the headings or rules, edit `SHELVES` in `public/js/render.js`.
+
 ### Shop links are required
 
 The database won't save a product without a link that starts with `http://` or `https://`. Products added before this rule can stay without one, but the first time you edit such a product you'll need to add its link too. If Neon shows an error mentioning `products_url_required`, the link is missing or doesn't start with `https://`.

@@ -200,9 +200,27 @@ a.price img.etsy{width:14px;height:14px;margin:0 0 0 2px;vertical-align:-3px}
 .item{font-size:14px;line-height:20px;min-width:0;background:var(--fill);border-radius:12px;padding-bottom:16px}
 .item .line,.item p{padding-left:16px;padding-right:16px}
 #empty{padding:48px 0}
+/* The home page's sections: a heading over two rows of three cards. */
+.shelf+.shelf{margin-top:64px}
+.shelf h2{font-size:24px;line-height:32px;letter-spacing:-.02em;margin-bottom:24px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item .line{display:block}}
 /* One card per row: photos a little wider than tall, so the cards aren't too long. */
 @media (max-width:500px){.grid{grid-template-columns:minmax(0,1fr)}.item .line{display:flex}.item .ph{aspect-ratio:6/5}}
+
+/* Phones: each section is one row to swipe, running to both edges of the screen (--side is .wrap's margin). The next card is cut off
+   by the edge, which shows there is more. The 4px above and below keep the keyboard ring from being clipped. */
+@media (max-width:760px){
+  #shelves{--side:24px}
+  .shelf+.shelf{margin-top:40px}
+  .shelf h2{margin-bottom:12px}
+  .row{display:flex;gap:8px;margin:0 calc(var(--side)*-1);padding:4px var(--side);scroll-padding:0 var(--side);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .row .item{flex:0 0 min(64%,240px);scroll-snap-align:start}
+  .row .item .ph{aspect-ratio:1}
+  .row .item .line{display:flex}
+}
+@media (max-width:520px){#shelves{--side:16px}}
 
 /* The footer is a deeper grey than the page (--foot), and the page breaks up into it through a strip of letters (js/dissolve.js, which reads --foot too). */
 .dissolve{display:block;width:100%;height:308px;margin-top:32px}

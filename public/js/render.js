@@ -27,8 +27,8 @@ export const fromApi=r=>({slug:r.slug,specs:r.specs,name:r.name,brand:r.brand,no
 /* The featured pick is the one marked featured, or the first product if none is. */
 export const featuredOf=P=>P.find(p=>p.featured)||P[0]||null;
 export const tabsOf=P=>['All',...new Set(P.flatMap(p=>p.cats))];
-/* On the home page with nothing chosen, the featured pick is shown above the grid, so it's left out of it. */
-export const visible=(P,f,{cat='All',q='',browsing=false}={})=>P.filter(p=>!(browsing&&p===f)&&(cat==='All'||p.cats.includes(cat))&&[p.name,p.kind,p.brand||''].join(' ').toLowerCase().includes(q));
+/* The catalogue's and search's list. */
+export const visible=(P,{cat='All',q=''}={})=>P.filter(p=>(cat==='All'||p.cats.includes(cat))&&[p.name,p.kind,p.brand||''].join(' ').toLowerCase().includes(q));
 /* Marks the featured pick: Untitled UI check-verified-02, with the badge in a fire gradient (a glow from yellow at the base out to red) and the tick in white. */
 const SEAL='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="seal" cx=".5" cy="1" r="1.05"><stop stop-color="#ffc23a"/><stop offset=".25" stop-color="#ff8f1f"/><stop offset=".52" stop-color="#f9561a"/><stop offset="1" stop-color="#d3220f"/></radialGradient></defs><path fill="url(#seal)" stroke="none" d="M17.901 4.999a2.03 2.03 0 0 0 1.1 1.1l1.744.723a2.033 2.033 0 0 1 1.1 2.656l-.722 1.744a2.03 2.03 0 0 0 0 1.556l.722 1.744a2.033 2.033 0 0 1-1.1 2.656L19 17.901A2.033 2.033 0 0 0 17.9 19l-.723 1.745a2.032 2.032 0 0 1-2.656 1.1l-1.744-.722a2.032 2.032 0 0 0-1.555 0l-1.745.723a2.033 2.033 0 0 1-2.654-1.1L6.1 19.001A2.033 2.033 0 0 0 5 17.9l-1.744-.723a2.033 2.033 0 0 1-1.1-2.654l.721-1.744a2.033 2.033 0 0 0 0-1.556l-.722-1.746a2.033 2.033 0 0 1 1.1-2.657L5 6.098A2.03 2.03 0 0 0 6.1 5l.723-1.745a2.033 2.033 0 0 1 2.656-1.1l1.744.722a2.033 2.033 0 0 0 1.555-.001l1.746-.72a2.032 2.032 0 0 1 2.655 1.1l.723 1.746v-.003Z"/><path stroke="#fff" stroke-width="2.25" d="m9 12 2 2 4.5-4.5"/></svg>';
 export const featureHTML=f=>f?`${ph(f)}<article><p class="small pick">${SEAL}Pick of the Month</p><div class="title"><h2><button type="button" class="open" aria-haspopup="dialog">${esc(f.name)}</button></h2>${go(f)}</div><p class="mute">${esc(f.why)}</p>
@@ -39,6 +39,23 @@ export const tabsHTML=(tabs,cat)=>tabs.map(t=>`<button aria-pressed="${t===cat}"
 export const shortName=n=>n.replace(/:\s[^:]*$/,'');
 export const editionOf=n=>n.slice(shortName(n).length).replace(/^:\s+/,'');
 export const cardsHTML=(P,list)=>list.map(p=>`<article class="item">${ph(p)}${go(p)}${p.brand?`<p class="small">${esc(p.brand)}</p>`:''}<div class="line"><h3><button type="button" class="open" data-i="${P.indexOf(p)}" aria-haspopup="dialog">${esc(shortName(p.name))}</button></h3>${price(p)}</div></article>`).join('');
+/* The home page's sections, in order. A book joins every section whose rule it meets, going by its category and the Format row
+   of its specifications, so new books sort themselves. */
+const format=p=>(Array.isArray(p.specs)?p.specs:[]).filter(([k])=>k==='Format').map(([,v])=>v).join();
+const SHELVES=[
+  ['Foil covers and painted edges',p=>/foil|edges/i.test(format(p))],
+  ['Timeless classics',p=>p.cats.includes('Classics')&&!p.cats.includes('Fantasy')],
+  ['Into other worlds',p=>p.cats.includes('Fantasy')],
+];
+/* Six books make two rows of three. The newest come first, so a new book is never the one left out. The featured pick is already
+   at the top of the page. Within a section, books not yet shown further up lead, so two sections don't open with the same one.
+   A section with no books isn't shown. */
+export const shelvesHTML=(P,f)=>{const shown=new Set();return P.length<2?'':SHELVES.map(([title,has],i)=>{
+  const six=P.filter(p=>p!==f&&has(p)).reverse().slice(0,6);
+  const list=[...six.filter(p=>!shown.has(p)),...six.filter(p=>shown.has(p))];
+  six.forEach(p=>shown.add(p));
+  return list.length?`<section class="shelf" aria-labelledby="shelf${i}"><h2 id="shelf${i}">${title}</h2><div class="row">${cardsHTML(P,list)}</div></section>`:'';
+}).join('')};
 /* Marquee: eight tiles, all with a photo (an empty tile looks broken). With fewer than eight photos they repeat to fill
    the strip. The set is then repeated twice so the loop has no seam. */
 export const thumbsHTML=P=>{const pics=P.filter(p=>p.img);if(!pics.length)return '';const set=Array.from({length:8},(_,i)=>`<i><img src="${esc(pics[i%pics.length].img)}" alt=""></i>`).join('');return `<div>${set+set}</div>`};
