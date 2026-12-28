@@ -1,6 +1,6 @@
-# GreatValue.Products
+# Daisy Books Co.
 
-A short list of things worth what they cost, picked by a person. Hosted on Vercel; products live in a Neon Postgres database and product photos in Vercel Blob.
+Special editions worth owning, picked by a collector. Hosted on Vercel; products live in a Neon Postgres database and product photos in Vercel Blob.
 
 ## How it fits together
 
