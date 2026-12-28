@@ -78,6 +78,10 @@ Products whose `url` goes to Amazon follow the Amazon Associates terms:
 - **Text:** don't copy descriptions, reviews or star ratings from Amazon.
 - **Disclosure:** "As an Amazon Associate I earn from qualifying purchases." is beside the Buy button in the product details window. Keep the wording as it is.
 
+## Google and shared links
+
+The page title, description and share image are set in the `<head>` of `templates/index.html`. The image shown when someone shares the site is `public/images/share.png` (1200 × 630). `public/robots.txt` and `public/sitemap.xml` help Google find the site. If the site's address changes, update it in all three files.
+
 ## Etsy links
 
 Products whose `url` goes to Etsy show "on" and the small Etsy logo (`public/images/etsy.png`) instead of `price_inr`, because handmade prices change and items sell out. The column still needs a value (use 0), but visitors never see it. Get the maker's permission before using their photo or design.
