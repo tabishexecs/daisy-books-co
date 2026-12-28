@@ -1048,5 +1048,65 @@
       ["ISBN", "9780062840004"]
     ],
     "specs_source": "https://www.harpercollins.ca/9780062840004/red-queen-collectors-edition/"
+  },
+  {
+    "slug": "glass-sword-collectors",
+    "name": "Glass Sword: Collector's Edition",
+    "brand": "Victoria Aveyard",
+    "note": "Sprayed edges, colour art and a bonus scene",
+    "kind": "Young adult fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "The sequel to Red Queen, in a matching hardback with sprayed edges, colour art and a bonus scene.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/glass-sword-collectors.jpg",
+    "image_credit": {
+      "author": "HarperCollins",
+      "source": "https://www.harpercollins.ca/9780062881830/glass-sword-collectors-edition/",
+      "changes": "resized"
+    },
+    "url": "https://www.amazon.in/dp/0062881833",
+    "image_inset": true,
+    "featured": false,
+    "position": 49,
+    "specs": [
+      ["Author", "Victoria Aveyard"],
+      ["Format", "Hardback, sprayed edges, printed case"],
+      ["New in this edition", "Colour interior art, a bonus scene"],
+      ["Series", "Red Queen, book 2"],
+      ["Pages", "464"],
+      ["Publisher", "HarperTeen, November 2018"],
+      ["ISBN", "9780062881830"]
+    ],
+    "specs_source": "https://www.harpercollins.ca/9780062881830/glass-sword-collectors-edition/"
+  },
+  {
+    "slug": "shakespeare-comedies-deluxe",
+    "name": "Greatest Comedies of Shakespeare: Deluxe Hardbound Edition",
+    "brand": "William Shakespeare",
+    "note": "Black and gold hardback with gilded edges",
+    "kind": "Classic plays",
+    "category": "Classics",
+    "price_inr": 0,
+    "why": "Shakespeare's best-loved comedies, including A Midsummer Night's Dream and Twelfth Night, in a black and gold hardback with gilded edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/shakespeare-comedies-deluxe.jpg",
+    "image_credit": {
+      "author": "Fingerprint",
+      "source": "https://www.amazon.in/dp/8194898838",
+      "changes": "straightened and cropped to the front cover"
+    },
+    "url": "https://www.amazon.in/dp/8194898838",
+    "image_inset": true,
+    "featured": false,
+    "position": 50,
+    "specs": [
+      ["Author", "William Shakespeare"],
+      ["Format", "Hardback, black and gold cover, gilded edges, ribbon"],
+      ["Contents", "Includes A Midsummer Night's Dream, Twelfth Night, As You Like It and The Comedy of Errors"],
+      ["Pages", "488"],
+      ["Size", "15 × 23 cm"],
+      ["Publisher", "Fingerprint, December 2020"],
+      ["ISBN", "9788194898832"]
+    ],
+    "specs_source": "https://www.penguinrandomhouse.com/books/831540/greatest-comedies-of-shakespeare-deluxe-hardbound-edition-by-william-shakespeare/9788194898832/"
   }
 ]
