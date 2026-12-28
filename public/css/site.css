@@ -192,6 +192,8 @@ header.searching~main .bar{display:none}
 /* "on" + the small Amazon logo. The smile hangs below the line, so the "a" sits level with the text. */
 a.price{text-decoration:none}
 a.price img{display:inline-block;width:16px;height:16px;margin:-2px 0 -4px 1px;vertical-align:-.3px}
+/* Etsy's own icon (etsy.com/images/apple-touch-icon.png), a solid square: a little smaller, and centred on the word "on". */
+a.price img.etsy{width:14px;height:14px;margin:0 0 0 2px;vertical-align:-3px}
 .item p+.line{margin-top:4px}
 .item p{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* The card, white on the glass, holds the photo and its details, all set at 14px. */

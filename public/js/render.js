@@ -17,7 +17,8 @@ export const link=p=>p.url?`href="${esc(p.url)}" target="_blank" rel="sponsored 
 /* The arrow is a link when the product has a shop url, otherwise a plain mark. */
 export const ARROW='<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H7m10 0v10"/></svg>';
 /* The price, or for Amazon and Etsy products a link to see it there. */
-export const price=p=>{const shop=priceShop(p.url);return shop?`<a class="price" ${link(p)} aria-label="See the price of ${esc(p.name)} on ${shop} (opens in a new tab)">on ${shop==='Amazon'?'<img src="/images/amazon.svg" alt="Amazon" width="16" height="16">':shop}</a>`:`<span class="price">${rs(p.price)}</span>`};
+const LOGO={Amazon:'<img src="/images/amazon.svg" alt="Amazon" width="16" height="16">',Etsy:'<img class="etsy" src="/images/etsy.png" alt="Etsy" width="14" height="14">'};
+export const price=p=>{const shop=priceShop(p.url);return shop?`<a class="price" ${link(p)} aria-label="See the price of ${esc(p.name)} on ${shop} (opens in a new tab)">on ${LOGO[shop]}</a>`:`<span class="price">${rs(p.price)}</span>`};
 /* Photographer, licence and changes, for photos under a Creative Commons licence, which require it. */
 export const creditHTML=c=>{if(!c||!c.author)return '';const a=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);return `<p class="credit mute">Photo: ${a(c.source,c.author)}${c.license?', '+a(c.license_url,c.license):''}${c.changes?', '+esc(c.changes):''}</p>`};
 export const go=p=>p.url?`<a class="go" ${link(p)} aria-label="View ${esc(p.name)} ${priceShop(p.url)?'on '+priceShop(p.url):'at shop'} (opens in a new tab)">${ARROW}</a>`:`<span class="go" aria-hidden="true">${ARROW}</span>`;
