@@ -48,7 +48,7 @@ Open the database from Vercel: **Storage → daisy-books-db → Open in Neon →
 
 ### Sections on Discover
 
-Discover shows the featured pick, then sections of up to six books, newest (highest `position`) first. Books sort themselves into sections, and can be in more than one:
+Discover shows the featured pick, then sections of up to six books, newest (highest `position`) first. Books sort themselves into sections. Each book appears once, in the first section below that it fits and that has room:
 
 | Section | Which books |
 | --- | --- |
@@ -56,7 +56,9 @@ Discover shows the featured pick, then sections of up to six books, newest (high
 | Timeless classics | `category` includes Classics but not Fantasy |
 | Into other worlds | `category` includes Fantasy |
 
-A book that fits none of them is still in the Catalogue. To change the headings or rules, edit `SHELVES` in `public/js/render.js`.
+For a matching set, write the `Series` row as `A Song of Ice and Fire, book 2 of 5`. Only book 1 is then shown on Discover, so the set doesn't fill a section.
+
+Books that aren't on Discover are still in the Catalogue. To change the headings or rules, edit `SHELVES` in `public/js/render.js`.
 
 ### Shop links are required
 
