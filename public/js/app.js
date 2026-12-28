@@ -1,4 +1,4 @@
-import {esc,link,isAmazon,priceShop,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,thumbsHTML,shortName,editionOf} from './render.js';
+import {esc,link,isAmazon,priceShop,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,shelvesHTML,thumbsHTML,shortName,editionOf} from './render.js';
 import {drawDissolve,clearDissolve} from './dissolve.js';
 const $=id=>document.getElementById(id);
 /* Products arrive inside the page (see lib/page.js), or else from /api/products (see api/products.js). */
@@ -48,15 +48,17 @@ function draw(){
   put($('tabs'),tabsHTML(tabs,cat));
   const q=$('q').value.trim().toLowerCase();
   const searching=!!document.querySelector('header.searching');
-  const browsing=cat==='All'&&!q&&!searching&&page==='home';
-  const l=visible(P,f,{cat,q,browsing});
+  /* The home page shows its sections; the catalogue and search show the grid. Without products, the grid's message shows instead. */
+  const home=page==='home'&&!searching&&P.length>0;
+  $('shelves').hidden=!home;
+  $('products').hidden=home;
+  if(home){put($('shelves'),shelvesHTML(P,f));return}
+  const l=visible(P,{cat,q});
   put($('grid'),cardsHTML(P,l));
   $('empty').hidden=!loaded||!!l.length;
-  /* When the featured pick is the only product, there is nothing to list below it. */
-  $('products').hidden=browsing&&P.length===1;
 }
 /* A click anywhere on a card opens its details. The arrow still goes straight to the shop. */
-$('grid').onclick=e=>{const b=e.target.closest('.open');if(b)openProduct(P[b.dataset.i])};
+$('grid').onclick=$('shelves').onclick=e=>{const b=e.target.closest('.open');if(b)openProduct(P[b.dataset.i])};
 /* So does a click on the featured pick's photo or text, except on a link, or when the click ends a text selection. */
 $('feature').onclick=e=>{if(e.target.closest('.ph,article')&&!e.target.closest('a')&&getSelection().isCollapsed)openProduct(f)};
 /* Specifications aren't in the database yet. Until they are, these rows show where they will go.
@@ -189,7 +191,8 @@ function setSearch(on){
   if(changed){
     hint(on);
     showFeature(!on);
-    fold(document.querySelector('#products .bar'),!on,'flex');
+    /* Only the catalogue has tabs to fold; the home page shows sections instead. */
+    if(page==='browse')fold(document.querySelector('#products .bar'),!on,'flex');
   }
 }
 document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',()=>{if(header.classList.contains('searching'))closeSearch()}));
