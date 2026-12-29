@@ -41,9 +41,22 @@ document.addEventListener('click',e=>{
 /* Counts clicks on shop links (api/click.js): which book, and which of its links. Nothing about the visitor is sent.
    The shop opens whether or not this works. A middle click, which also opens the shop, arrives as auxclick. */
 const PLACES={shop:'buy',go:'arrow',price:'price'};
+/* The owner's own devices aren't counted. Opening the site with ?notme marks this browser, and ?countme unmarks it. */
+const isOwner=()=>{try{return localStorage.getItem('notme')==='1'}catch(e){return false}};
+function markOwner(){
+  const u=new URL(location.href),off=u.searchParams.has('notme');
+  if(!off&&!u.searchParams.has('countme'))return;
+  let text=off?"Done. Clicks from this browser won't be counted.":'Done. Clicks from this browser will be counted again.';
+  try{if(off)localStorage.setItem('notme','1');else localStorage.removeItem('notme')}
+  catch(e){text="This browser doesn't let the site remember that, so nothing changed."}
+  /* Taken out of the address, so a link copied from here doesn't mark someone else's browser. */
+  u.searchParams.delete('notme');u.searchParams.delete('countme');
+  history.replaceState(history.state,'',u);
+  alert(text);
+}
 function countClick(e){
   const a=e.target.closest('a[data-slug]');
-  if(!a||e.defaultPrevented||e.button>1)return;
+  if(!a||e.defaultPrevented||e.button>1||isOwner())return;
   fetch('/api/click',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:a.dataset.slug,place:PLACES[a.className]})}).catch(()=>{});
 }
 document.addEventListener('click',countClick);
@@ -284,3 +297,4 @@ async function start(){
   }
 }
 start();
+markOwner();
