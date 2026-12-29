@@ -138,7 +138,9 @@ Each click on a link to a shop is saved in the `clicks` table: the book, the sho
 
 To see the totals, open the database (**Storage → daisy-books-db → Open in Neon**) and open **click_counts** under **Tables**. It lists each clicked book with its clicks today, in the last 7 and 30 days, and in total. If it isn't listed there, run `SELECT * FROM click_counts` in the **SQL Editor**.
 
-These are clicks, not people or sales: someone who clicks twice counts twice, and your own clicks count too. Links opened from the right-click menu aren't counted. Only the live site counts; previews and `npm run serve` don't.
+These are clicks, not people or sales: someone who clicks twice counts twice, and your own clicks count unless you turn them off (below). Links opened from the right-click menu aren't counted. Only the live site counts; previews and `npm run serve` don't.
+
+To leave out your own clicks, open `https://daisybooks.xyz/?notme` once in every browser you use, on each device. A message confirms it. `https://daisybooks.xyz/?countme` turns counting back on. The browser remembers this until its site data is cleared. Safari can forget it after a week without a visit, and private windows forget it when closed; then open the link again.
 
 ## For developers
 
