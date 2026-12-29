@@ -1133,5 +1133,31 @@
       ["ISBN", "9780008813581"]
     ],
     "specs_source": "https://www.harperreach.com/products/a-knight-of-the-seven-kingdoms-collectors-edition-george-rr-martin-9780008813581/"
+  },
+  {
+    "slug": "red-rising-deluxe-slipcase",
+    "name": "Red Rising: Deluxe Slipcase Edition",
+    "brand": "Pierce Brown",
+    "note": "Hardback in an illustrated foil slipcase",
+    "kind": "Science fiction",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "A miner from the lowest class on Mars goes undercover among its rulers, in an illustrated hardback with sprayed edges and its own foil slipcase.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/red-rising-deluxe-slipcase.jpg",
+    "url": "https://www.amazon.in/dp/0593871529",
+    "image_inset": true,
+    "featured": false,
+    "position": 52,
+    "specs": [
+      ["Author", "Pierce Brown"],
+      ["Format", "Hardback in an illustrated foil slipcase, sprayed edges"],
+      ["New in this edition", "New cover art, a fold-out poster, colour endpapers with a new map"],
+      ["Series", "Red Rising, book 1 of 6"],
+      ["Pages", "400"],
+      ["Size", "15.6 × 23.5 cm"],
+      ["Publisher", "Del Rey, October 2025"],
+      ["ISBN", "9780593871522"]
+    ],
+    "specs_source": "https://www.penguinrandomhouse.com/books/818011/red-rising-deluxe-slipcase-edition-by-pierce-brown/9780593871522/"
   }
 ]
