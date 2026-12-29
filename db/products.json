@@ -1159,5 +1159,36 @@
       ["ISBN", "9780593871522"]
     ],
     "specs_source": "https://www.penguinrandomhouse.com/books/818011/red-rising-deluxe-slipcase-edition-by-pierce-brown/9780593871522/"
+  },
+  {
+    "slug": "harry-potter-illustrated-collection",
+    "name": "Harry Potter: The Illustrated Collection",
+    "brand": "J.K. Rowling",
+    "note": "Three illustrated hardbacks in a slipcase",
+    "kind": "Children's fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "Harry's first three years at Hogwarts, in large hardbacks filled with Jim Kay's paintings and kept in a Knight Bus slipcase.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/harry-potter-illustrated-collection.jpg",
+    "image_credit": {
+      "author": "Bloomsbury",
+      "source": "https://bookhero.co.nz/products/harry-potter-the-illustrated-collection-by-j-k-rowling-9781408897317",
+      "changes": "straightened and cropped to the front of the slipcase"
+    },
+    "url": "https://www.amazon.in/dp/1408897318",
+    "image_inset": true,
+    "featured": false,
+    "position": 53,
+    "specs": [
+      ["Author", "J.K. Rowling"],
+      ["Illustrator", "Jim Kay"],
+      ["Format", "Three hardbacks in an illustrated slipcase"],
+      ["Books included", "Philosopher's Stone, Chamber of Secrets, Prisoner of Azkaban"],
+      ["Illustrations", "More than 300, in full colour"],
+      ["Size", "24.4 × 29.2 × 10.4 cm"],
+      ["Publisher", "Bloomsbury, November 2017"],
+      ["ISBN", "9781408897317"]
+    ],
+    "specs_source": "https://bookhero.co.nz/products/harry-potter-the-illustrated-collection-by-j-k-rowling-9781408897317"
   }
 ]
