@@ -1161,34 +1161,99 @@
     "specs_source": "https://www.penguinrandomhouse.com/books/818011/red-rising-deluxe-slipcase-edition-by-pierce-brown/9780593871522/"
   },
   {
-    "slug": "harry-potter-illustrated-collection",
-    "name": "Harry Potter: The Illustrated Collection",
+    "slug": "prisoner-of-azkaban-illustrated",
+    "name": "Harry Potter and the Prisoner of Azkaban: Illustrated Edition",
     "brand": "J.K. Rowling",
-    "note": "Three illustrated hardbacks in a slipcase",
+    "note": "Large hardback with Jim Kay's paintings",
     "kind": "Children's fantasy",
     "category": "Fantasy",
     "price_inr": 0,
-    "why": "Harry's first three years at Hogwarts, in large hardbacks filled with Jim Kay's paintings and kept in a Knight Bus slipcase.",
-    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/harry-potter-illustrated-collection.jpg",
+    "why": "Harry's third year at Hogwarts, with an escaped prisoner on his trail, in a large hardback filled with Jim Kay's paintings.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/prisoner-of-azkaban-illustrated.jpg",
     "image_credit": {
       "author": "Bloomsbury",
-      "source": "https://bookhero.co.nz/products/harry-potter-the-illustrated-collection-by-j-k-rowling-9781408897317",
-      "changes": "straightened and cropped to the front of the slipcase"
+      "source": "https://bookhero.co.nz/products/harry-potter-and-the-prisoner-of-azkaban-1",
+      "changes": "resized"
     },
-    "url": "https://www.amazon.in/dp/1408897318",
+    "url": "https://www.amazon.in/dp/1408845660",
     "image_inset": true,
     "featured": false,
     "position": 53,
     "specs": [
       ["Author", "J.K. Rowling"],
       ["Illustrator", "Jim Kay"],
-      ["Format", "Three hardbacks in an illustrated slipcase"],
-      ["Books included", "Philosopher's Stone, Chamber of Secrets, Prisoner of Azkaban"],
-      ["Illustrations", "More than 300, in full colour"],
-      ["Size", "24.4 × 29.2 × 10.4 cm"],
-      ["Publisher", "Bloomsbury, November 2017"],
-      ["ISBN", "9781408897317"]
+      ["Format", "Illustrated hardback"],
+      ["New in this edition", "Colour illustrations throughout"],
+      ["Series", "Harry Potter, book 3"],
+      ["Pages", "336"],
+      ["Size", "22.6 × 26.7 cm"],
+      ["Publisher", "Bloomsbury, October 2017"],
+      ["ISBN", "9781408845660"]
     ],
-    "specs_source": "https://bookhero.co.nz/products/harry-potter-the-illustrated-collection-by-j-k-rowling-9781408897317"
+    "specs_source": "https://bookhero.co.nz/products/harry-potter-and-the-prisoner-of-azkaban-1"
+  },
+  {
+    "slug": "chamber-of-secrets-illustrated",
+    "name": "Harry Potter and the Chamber of Secrets: Illustrated Edition",
+    "brand": "J.K. Rowling",
+    "note": "Large hardback with Jim Kay's paintings",
+    "kind": "Children's fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "Harry's second year at Hogwarts, and the secret hidden beneath it, in a large hardback filled with Jim Kay's paintings.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/chamber-of-secrets-illustrated.jpg",
+    "image_credit": {
+      "author": "Bloomsbury",
+      "source": "https://bookhero.co.nz/products/harry-potter-and-the-chamber-of-secrets-1",
+      "changes": "resized"
+    },
+    "url": "https://www.amazon.in/dp/1408845652",
+    "image_inset": true,
+    "featured": false,
+    "position": 54,
+    "specs": [
+      ["Author", "J.K. Rowling"],
+      ["Illustrator", "Jim Kay"],
+      ["Format", "Illustrated hardback"],
+      ["New in this edition", "Colour illustrations throughout"],
+      ["Series", "Harry Potter, book 2"],
+      ["Pages", "272"],
+      ["Size", "22.6 × 26.7 cm"],
+      ["Publisher", "Bloomsbury, October 2016"],
+      ["ISBN", "9781408845653"]
+    ],
+    "specs_source": "https://bookhero.co.nz/products/harry-potter-and-the-chamber-of-secrets-1"
+  },
+  {
+    "slug": "philosophers-stone-illustrated",
+    "name": "Harry Potter and the Philosopher's Stone: Illustrated Edition",
+    "brand": "J.K. Rowling",
+    "note": "Large hardback with Jim Kay's paintings",
+    "kind": "Children's fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "Harry finds out he is a wizard and starts at Hogwarts, in a large hardback filled with Jim Kay's paintings.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/philosophers-stone-illustrated.jpg",
+    "image_credit": {
+      "author": "Bloomsbury",
+      "source": "https://bookhero.co.nz/products/harry-potter-and-the-philosopher-s-stone",
+      "changes": "resized"
+    },
+    "url": "https://www.amazon.in/dp/1408845644",
+    "image_inset": true,
+    "featured": false,
+    "position": 55,
+    "specs": [
+      ["Author", "J.K. Rowling"],
+      ["Illustrator", "Jim Kay"],
+      ["Format", "Illustrated hardback"],
+      ["New in this edition", "Colour illustrations throughout"],
+      ["Series", "Harry Potter, book 1"],
+      ["Pages", "256"],
+      ["Size", "22.6 × 26.7 cm"],
+      ["Publisher", "Bloomsbury, October 2015"],
+      ["ISBN", "9781408845646"]
+    ],
+    "specs_source": "https://bookhero.co.nz/products/harry-potter-and-the-philosopher-s-stone"
   }
 ]
