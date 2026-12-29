@@ -106,7 +106,8 @@ function toggleWhy(e){
   if(d)d.setAttribute('aria-expanded',d.classList.toggle('full'));
   return !!d;
 }
-$('detailBody').onclick=toggleWhy;
+/* The braces matter: a click handler that returns false cancels the click, and the Buy link would do nothing. */
+$('detailBody').onclick=e=>{toggleWhy(e)};
 $('detailBody').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&toggleWhy(e))e.preventDefault()};
 addEventListener('resize',clipWhy);
 $('detailX').onclick=()=>$('detail').close();
