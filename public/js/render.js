@@ -16,8 +16,8 @@ export const ph=p=>`<div class="ph${p.inset?' inset':''}">${p.img?`<img src="${e
    so links to other Amazon sites, and short links, which carry their own tag, are left as they are. */
 const AMAZON_TAG='daisybooks03-21';
 export const shopUrl=url=>{try{const u=new URL(url);if(!/(^|\.)amazon\.in$/.test(u.hostname))return url;u.searchParams.set('tag',AMAZON_TAG);return u.href}catch(e){return url}};
-/* Shop links open in a new tab. "sponsored" tells search engines they may be affiliate links. */
-export const link=p=>p.url?`href="${esc(shopUrl(p.url))}" target="_blank" rel="sponsored noopener"`:'';
+/* Shop links open in a new tab. "sponsored" tells search engines they may be affiliate links. data-slug is for counting clicks (js/app.js). */
+export const link=p=>p.url?`href="${esc(shopUrl(p.url))}" target="_blank" rel="sponsored noopener" data-slug="${esc(p.slug)}"`:'';
 /* The arrow is a link when the product has a shop url, otherwise a plain mark. */
 export const ARROW='<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H7m10 0v10"/></svg>';
 /* The price, or for Amazon and Etsy products a link to see it there. */

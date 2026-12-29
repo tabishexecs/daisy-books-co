@@ -38,6 +38,16 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href="#browse"],a[href="#top"]');
   if(a){e.preventDefault();openPage(a.getAttribute('href')==='#browse'?'browse':'home')}
 });
+/* Counts clicks on shop links (api/click.js): which book, and which of its links. Nothing about the visitor is sent.
+   The shop opens whether or not this works. A middle click, which also opens the shop, arrives as auxclick. */
+const PLACES={shop:'buy',go:'arrow',price:'price'};
+function countClick(e){
+  const a=e.target.closest('a[data-slug]');
+  if(!a||e.defaultPrevented||e.button>1)return;
+  fetch('/api/click',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:a.dataset.slug,place:PLACES[a.className]})}).catch(()=>{});
+}
+document.addEventListener('click',countClick);
+document.addEventListener('auxclick',countClick);
 addEventListener('popstate',()=>setPage(pageFromHash()));
 /* Newsletter in the menu glides down to the sign-up form instead of jumping. */
 document.querySelector('header nav a[href="#subscribe"]').addEventListener('click',e=>{

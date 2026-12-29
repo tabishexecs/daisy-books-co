@@ -14,8 +14,9 @@ public/               Served as-is (no build step)
 api/page.js           The home page (/), with products already in it
 api/products.js       Published products as JSON, for when the page arrives without them
 api/subscribe.js      Saves newsletter sign-ups to Resend
+api/click.js          Counts clicks on shop links
 lib/                  The database query and the page builder, shared by the two above
-db/schema.sql         The products table
+db/schema.sql         The products and clicks tables
 db/products.json      Starting product list, loaded by the seed script
 scripts/seed.mjs      Creates the table and loads db/products.json
 ```
@@ -130,6 +131,14 @@ It uses two environment variables, set in Vercel under **Settings → Environmen
 | `RESEND_SEGMENT_ID` | The id of the Resend segment new sign-ups join. Resend sends newsletters to a segment, so without this you add contacts to one by hand before sending |
 
 Put Resend's unsubscribe link in every newsletter. The form doesn't work in `npm run serve`, which never saves anything.
+
+## Clicks on shop links
+
+Each click on a link to a shop is saved in the `clicks` table: the book, the shop, the time, and which link it was (`buy` is the Buy button, `arrow` the arrow on a card, `price` the "on Amazon" or "on Etsy" link). Nothing about the visitor is stored.
+
+To see the totals, open the database (**Storage → daisy-books-db → Open in Neon**) and open **click_counts** under **Tables**. It lists each clicked book with its clicks today, in the last 7 and 30 days, and in total. If it isn't listed there, run `SELECT * FROM click_counts` in the **SQL Editor**.
+
+These are clicks, not people or sales: someone who clicks twice counts twice, and your own clicks count too. Links opened from the right-click menu aren't counted. Only the live site counts; previews and `npm run serve` don't.
 
 ## For developers
 
