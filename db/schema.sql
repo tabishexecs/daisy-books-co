@@ -50,3 +50,27 @@ $$ LANGUAGE plpgsql;
 DROP TRIGGER IF EXISTS products_touch ON products;
 CREATE TRIGGER products_touch BEFORE UPDATE ON products
   FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
+
+-- Clicks on shop links, one row each, saved by api/click.js. Nothing about the visitor is kept.
+CREATE TABLE IF NOT EXISTS clicks (
+  id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  clicked_at  timestamptz NOT NULL DEFAULT now(),
+  slug        text        NOT NULL,                      -- the product; kept even if the product is deleted
+  shop        text        NOT NULL,                      -- e.g. "amazon.in"
+  place       text        NOT NULL CHECK (place IN ('buy', 'arrow', 'price'))
+);
+
+-- The clicks added up for each book, most clicked first. Days start at midnight in India.
+CREATE OR REPLACE VIEW click_counts AS
+SELECT coalesce(p.name, c.slug) AS book,
+       c.shop,
+       count(*) FILTER (WHERE c.clicked_at >= date_trunc('day', now(), 'Asia/Kolkata')) AS today,
+       count(*) FILTER (WHERE c.clicked_at >= now() - interval '7 days') AS last_7_days,
+       count(*) FILTER (WHERE c.clicked_at >= now() - interval '30 days') AS last_30_days,
+       count(*) AS all_time,
+       count(*) FILTER (WHERE c.place = 'buy') AS buy_button,
+       count(*) FILTER (WHERE c.place = 'arrow') AS arrow,
+       count(*) FILTER (WHERE c.place = 'price') AS price_link
+FROM clicks c LEFT JOIN products p ON p.slug = c.slug
+GROUP BY c.slug, p.name, c.shop
+ORDER BY all_time DESC, book;
