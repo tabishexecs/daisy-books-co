@@ -1341,8 +1341,8 @@
     "price_inr": 0,
     "why": "Bilbo Baggins leaves his quiet home to help win back a dragon's treasure, in a gold-patterned hardback with Smaug on the cover.",
     "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/the-hobbit-folio.jpg",
-    "image_credit": {"author": "The Folio Society", "source": "https://www.foliosociety.com/usa/the-hobbit", "changes": "straightened and cropped to the front cover"},
-    "url": "https://www.foliosociety.com/usa/the-hobbit",
+    "image_credit": {"author": "The Folio Society", "source": "https://www.foliosociety.com/row/the-hobbit", "changes": "straightened and cropped to the front cover"},
+    "url": "https://www.foliosociety.com/row/the-hobbit",
     "image_inset": true,
     "featured": false,
     "position": 59,
@@ -1355,6 +1355,32 @@
       ["Size", "14.6 × 22.9 cm"],
       ["Publisher", "The Folio Society"]
     ],
-    "specs_source": "https://www.foliosociety.com/usa/the-hobbit"
+    "specs_source": "https://www.foliosociety.com/row/the-hobbit"
+  },
+  {
+    "slug": "the-martian-folio",
+    "name": "The Martian: Folio Society Edition",
+    "brand": "Andy Weir",
+    "note": "Metallic cloth hardback in a die-cut slipcase",
+    "kind": "Science fiction",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "An astronaut left behind on Mars has to science his way home, in a metallic cloth hardback with colour illustrations and a die-cut slipcase.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/the-martian-folio.jpg",
+    "image_credit": {"author": "The Folio Society", "source": "https://www.foliosociety.com/row/the-martian", "changes": "straightened and cropped to the front cover"},
+    "url": "https://www.foliosociety.com/row/the-martian",
+    "image_inset": true,
+    "featured": false,
+    "position": 60,
+    "specs": [
+      ["Author", "Andy Weir"],
+      ["Illustrator", "Dániel Taylor"],
+      ["Format", "Hardback in screen-printed metallic cloth, die-cut slipcase"],
+      ["New in this edition", "6 colour illustrations, a map, metallic endpapers"],
+      ["Pages", "336"],
+      ["Size", "17.2 × 25.4 cm"],
+      ["Publisher", "The Folio Society, March 2026"]
+    ],
+    "specs_source": "https://www.foliosociety.com/row/the-martian"
   }
 ]
