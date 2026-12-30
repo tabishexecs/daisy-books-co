@@ -8,8 +8,10 @@ export const rs=n=>'₹'+n.toLocaleString('en-IN');
 export const isAmazon=url=>{try{return /(^|\.)(amazon\.(com|in|ca|de|fr|it|es|nl|se|pl|sg|ae|sa|eg|ie|co\.uk|co\.jp|co\.za|com\.(au|be|br|mx|tr))|amzn\.(to|in|eu|asia)|a\.co)$/.test(new URL(url).hostname)}catch(e){return false}};
 /* Etsy prices change and handmade items sell out, so those products link to Etsy for the price too. */
 export const isEtsy=url=>{try{return /(^|\.)(etsy\.com|etsy\.me)$/.test(new URL(url).hostname)}catch(e){return false}};
+/* The Folio Society doesn't sell in rupees, so its products link to Folio for the price. */
+export const isFolio=url=>{try{return /(^|\.)foliosociety\.com$/.test(new URL(url).hostname)}catch(e){return false}};
 /* The shop named in place of a price, or '' when the typed-in price is shown. */
-export const priceShop=url=>isAmazon(url)?'Amazon':isEtsy(url)?'Etsy':'';
+export const priceShop=url=>isAmazon(url)?'Amazon':isEtsy(url)?'Etsy':isFolio(url)?'Folio':'';
 export const DISCLOSURE='As an Amazon Associate I earn from qualifying purchases.';
 export const ph=p=>`<div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>`;
 /* Our Associates tag, added to every amazon.in link so the sale earns a commission. It only works on Amazon India,
@@ -20,8 +22,8 @@ export const shopUrl=url=>{try{const u=new URL(url);if(!/(^|\.)amazon\.in$/.test
 export const link=p=>p.url?`href="${esc(shopUrl(p.url))}" target="_blank" rel="sponsored noopener" data-slug="${esc(p.slug)}"`:'';
 /* The arrow is a link when the product has a shop url, otherwise a plain mark. */
 export const ARROW='<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H7m10 0v10"/></svg>';
-/* The price, or for Amazon and Etsy products a link to see it there. */
-const LOGO={Amazon:'<img src="/images/amazon.svg" alt="Amazon" width="16" height="16">',Etsy:'<img class="etsy" src="/images/etsy.png" alt="Etsy" width="14" height="14">'};
+/* The price, or for Amazon, Etsy and Folio products a link to see it there. */
+const LOGO={Amazon:'<img src="/images/amazon.svg" alt="Amazon" width="16" height="16">',Etsy:'<img class="etsy" src="/images/etsy.png" alt="Etsy" width="14" height="14">',Folio:'<img class="folio" src="/images/folio.png" alt="Folio" width="20" height="20">'};
 export const price=p=>{const shop=priceShop(p.url);return shop?`<a class="price" ${link(p)} aria-label="See the price of ${esc(p.name)} on ${shop} (opens in a new tab)">on ${LOGO[shop]}</a>`:`<span class="price">${rs(p.price)}</span>`};
 /* Photographer, licence and changes, for photos under a Creative Commons licence, which require it. */
 export const creditHTML=c=>{if(!c||!c.author)return '';const a=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);return `<p class="credit mute">Photo: ${a(c.source,c.author)}${c.license?', '+a(c.license_url,c.license):''}${c.changes?', '+esc(c.changes):''}</p>`};

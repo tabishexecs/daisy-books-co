@@ -1330,5 +1330,83 @@
       ["ISBN", "9789354405754"]
     ],
     "specs_source": "https://www.flipkart.com/animal-farm-deluxe-hardbound-edition/p/itmfcae23a0305c1"
+  },
+  {
+    "slug": "the-hobbit-folio",
+    "name": "The Hobbit: Folio Society Edition",
+    "brand": "J.R.R. Tolkien",
+    "note": "Gold-patterned hardback in a slipcase",
+    "kind": "Fantasy novel",
+    "category": "Classics, Fantasy",
+    "price_inr": 0,
+    "why": "Bilbo Baggins leaves his quiet home to help win back a dragon's treasure, in a gold-patterned hardback with Smaug on the cover.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/the-hobbit-folio.jpg",
+    "image_credit": {"author": "The Folio Society", "source": "https://www.foliosociety.com/row/the-hobbit", "changes": "straightened and cropped to the front cover"},
+    "url": "https://www.foliosociety.com/row/the-hobbit",
+    "image_inset": true,
+    "featured": false,
+    "position": 59,
+    "specs": [
+      ["Author", "J.R.R. Tolkien"],
+      ["Illustrator", "Eric Fraser"],
+      ["Format", "Hardback blocked in gold, in a plain slipcase"],
+      ["New in this edition", "19 black and white illustrations, printed map endpapers"],
+      ["Pages", "248"],
+      ["Size", "14.6 × 22.9 cm"],
+      ["Publisher", "The Folio Society"]
+    ],
+    "specs_source": "https://www.foliosociety.com/row/the-hobbit"
+  },
+  {
+    "slug": "the-martian-folio",
+    "name": "The Martian: Folio Society Edition",
+    "brand": "Andy Weir",
+    "note": "Metallic cloth hardback in a die-cut slipcase",
+    "kind": "Science fiction",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "An astronaut left behind on Mars has to science his way home, in a metallic cloth hardback with colour illustrations and a die-cut slipcase.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/the-martian-folio.jpg",
+    "image_credit": {"author": "The Folio Society", "source": "https://www.foliosociety.com/row/the-martian", "changes": "straightened and cropped to the front cover"},
+    "url": "https://www.foliosociety.com/row/the-martian",
+    "image_inset": true,
+    "featured": false,
+    "position": 60,
+    "specs": [
+      ["Author", "Andy Weir"],
+      ["Illustrator", "Dániel Taylor"],
+      ["Format", "Hardback in screen-printed metallic cloth, die-cut slipcase"],
+      ["New in this edition", "6 colour illustrations, a map, metallic endpapers"],
+      ["Pages", "336"],
+      ["Size", "17.2 × 25.4 cm"],
+      ["Publisher", "The Folio Society, March 2026"]
+    ],
+    "specs_source": "https://www.foliosociety.com/row/the-martian"
+  },
+  {
+    "slug": "kafka-on-the-shore-folio",
+    "name": "Kafka on the Shore: Folio Society Edition",
+    "brand": "Haruki Murakami",
+    "note": "Blue cloth hardback in a die-cut slipcase",
+    "kind": "Magical realism",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "A teenage runaway's story drifts between dream and reality, in an illustrated blue cloth hardback with a die-cut slipcase.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/kafka-on-the-shore-folio.jpg",
+    "image_credit": {"author": "The Folio Society", "source": "https://www.foliosociety.com/row/kafka-on-the-shore", "changes": "straightened and cropped to the front cover"},
+    "url": "https://www.foliosociety.com/row/kafka-on-the-shore",
+    "image_inset": true,
+    "featured": false,
+    "position": 61,
+    "specs": [
+      ["Author", "Haruki Murakami, translated by Philip Gabriel"],
+      ["Illustrator", "Daniel Liévano"],
+      ["Format", "Clothbound hardback, die-cut slipcase"],
+      ["New in this edition", "Introduction by Murakami, 7 colour illustrations"],
+      ["Pages", "528"],
+      ["Size", "17.1 × 25.4 cm"],
+      ["Publisher", "The Folio Society, September 2021"]
+    ],
+    "specs_source": "https://www.foliosociety.com/row/kafka-on-the-shore"
   }
 ]

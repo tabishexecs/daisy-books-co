@@ -37,7 +37,7 @@ Open the database from Vercel: **Storage → daisy-books-db → Open in Neon →
 | `brand` | The maker, e.g. "Casio". Shown on the card above the name and price |
 | `note` | One short line, shown in the details window when there is no `why` |
 | `why` | Longer text, shown when the product is featured |
-| `price_inr` | Price in rupees, whole number. Not shown for Amazon and Etsy links, see [Amazon links](#amazon-links) and [Etsy links](#etsy-links) |
+| `price_inr` | Price in rupees, whole number. Not shown for Amazon, Etsy and Folio Society links, see [Amazon links](#amazon-links), [Etsy links](#etsy-links) and [Folio Society links](#folio-society-links) |
 | `image` | Photo address from Vercel Blob (see below) |
 | `image_credit` | Photographer and licence, needed for Creative Commons photos. See [Adding a photo](#adding-a-photo) |
 | `url` | **Required.** Shop or affiliate link, starting with `https://`. The arrow opens it in a new tab |
@@ -95,6 +95,10 @@ The page title, description and share image are set in the `<head>` of `template
 ## Etsy links
 
 Products whose `url` goes to Etsy show "on" and the small Etsy logo (`public/images/etsy.png`) instead of `price_inr`, because handmade prices change and items sell out. The column still needs a value (use 0), but visitors never see it. Get the maker's permission before using their photo or design.
+
+## Folio Society links
+
+Products whose `url` goes to foliosociety.com show "on" and the small Folio logo (`public/images/folio.png`) instead of `price_inr`, because Folio doesn't sell in rupees. The column still needs a value (use 0), but visitors never see it.
 
 ## Adding specifications
 
