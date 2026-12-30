@@ -1306,5 +1306,29 @@
       ["ISBN", "9781529993196"]
     ],
     "specs_source": "https://www.penguin.co.uk/books/419373/the-martian-by-weir-andy/9781529993196"
+  },
+  {
+    "slug": "animal-farm-deluxe",
+    "name": "Animal Farm: Deluxe Hardbound Edition",
+    "brand": "George Orwell",
+    "note": "Red and yellow hardback with gilded edges",
+    "kind": "Classic literature",
+    "category": "Classics",
+    "price_inr": 0,
+    "why": "Farm animals overthrow their farmer, only for the pigs to take his place, in a red and yellow hardback with gilded edges.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/animal-farm-deluxe.jpg",
+    "url": "https://www.amazon.in/dp/9354405754",
+    "image_inset": true,
+    "featured": false,
+    "position": 58,
+    "specs": [
+      ["Author", "George Orwell"],
+      ["Format", "Hardback, red and yellow cover, gilded edges, ribbon"],
+      ["Pages", "192"],
+      ["Size", "14.8 × 22.5 × 1.6 cm"],
+      ["Publisher", "Fingerprint, October 2022"],
+      ["ISBN", "9789354405754"]
+    ],
+    "specs_source": "https://www.flipkart.com/animal-farm-deluxe-hardbound-edition/p/itmfcae23a0305c1"
   }
 ]
