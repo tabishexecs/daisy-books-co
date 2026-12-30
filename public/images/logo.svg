@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29">
+  <!-- Four square tiles, after the ones in the strip above the footer (dissolve.js). The first is in the same fire gradient as the Pick of the Month badge (SEAL in render.js). The other three share one grey, which fades out towards the bottom right corner. It fades to see-through, so it meets whatever colour is behind: the page, the footer or a browser tab. -->
+  <defs>
+    <radialGradient id="fire" cx=".5" cy="1" r="1.05"><stop stop-color="#ffc23a"/><stop offset=".25" stop-color="#ff8f1f"/><stop offset=".52" stop-color="#f9561a"/><stop offset="1" stop-color="#d3220f"/></radialGradient>
+    <linearGradient id="grey" gradientUnits="userSpaceOnUse" x1="7.5" y1="7.5" x2="29" y2="29"><stop stop-color="#888"/><stop offset="1" stop-color="#888" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#grey)" d="M15 0h14v14H15ZM0 15h14v14H0ZM15 15h14v14H15Z"/>
+  <path fill="url(#fire)" d="M0 0h14v14H0Z"/>
+</svg>
