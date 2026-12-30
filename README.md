@@ -43,7 +43,7 @@ Open the database from Vercel: **Storage → daisy-books-db → Open in Neon →
 | `url` | **Required.** Shop or affiliate link, starting with `https://`. The arrow opens it in a new tab |
 | `image_inset` | Tick for tightly cropped photos, so they show a little smaller |
 | `featured` | The big pick at the top. Only one product can have it |
-| `position` | Order on the page, lowest first |
+| `position` | Discover shows the highest first, so give a new book the highest number. The Catalogue sorts itself, see [Order in the Catalogue](#order-in-the-catalogue) |
 | `published` | Untick to hide a product without deleting it |
 | `specs` | Specifications in the details window, as `[["Weight", "150 g"], ...]`. See [Adding specifications](#adding-specifications) |
 | `specs_source` | The maker's page the specifications came from |
@@ -64,6 +64,15 @@ Discover shows the featured pick, then sections of up to six books, newest (high
 For a matching set, write the `Series` row as `A Song of Ice and Fire, book 2 of 5`. Only book 1 is then shown on Discover, so the set doesn't fill a section.
 
 Books that aren't on Discover are still in the Catalogue. To change the headings or rules, edit `SHELVES` in `public/js/render.js`.
+
+### Order in the Catalogue
+
+The Catalogue sorts itself, so new books find their own place. Books are grouped by `kind`: fantasy, young adult, romance, science fiction and comic, children's classics, classics, then everything else. Within a group:
+
+- An author's books (same `brand`) stay together, and authors with the most books come first.
+- Each author's matching set (`book 2 of 5` in the `Series` row) comes first, then other editions in reading order, then handmade ones.
+
+To change the order of the groups, edit `GENRES` in `public/js/render.js`.
 
 ### Shop links are required
 

@@ -31,8 +31,22 @@ export const fromApi=r=>({slug:r.slug,specs:r.specs,name:r.name,brand:r.brand,no
 /* The featured pick is the one marked featured, or the first product if none is. */
 export const featuredOf=P=>P.find(p=>p.featured)||P[0]||null;
 export const tabsOf=P=>['All',...new Set(P.flatMap(p=>p.cats))];
+const spec=(p,name)=>(Array.isArray(p.specs)?p.specs:[]).filter(([k])=>k===name).map(([,v])=>v).join();
+/* The catalogue's order, worked out from each book's kind, author and Series row, so new books find their own place.
+   Kinds come in this order, and a book takes the first that fits; anything else goes last. */
+const GENRES=[/^(epic |children's )?fantasy/i,/young adult/i,/romance|romantic/i,/science fiction|comic/i,/children's/i,/classic|gothic|detective/i];
+/* Within a kind, an author's books stay together, authors with the most books first. Each author's matching set ("book 2 of 5") comes first,
+   then other editions in reading order, then handmade ones. Ties keep the database's order. */
+export const arrange=P=>{
+  const by=p=>p.brand||p.slug,authors=P.map(by);
+  const key=p=>{
+    const genre=GENRES.findIndex(g=>g.test(p.kind)),series=spec(p,'Series'),book=series.match(/book (\d+)/);
+    return [genre<0?GENRES.length:genre,-authors.filter(a=>a===by(p)).length,authors.indexOf(by(p)),/handmade/i.test(p.name+spec(p,'Format'))?1:0,/book \d+ of \d/.test(series)?0:1,book?+book[1]:Infinity];
+  };
+  return P.map(p=>[p,key(p)]).sort(([,a],[,b])=>{const i=a.findIndex((v,n)=>v!==b[n]);return i<0?0:a[i]<b[i]?-1:1}).map(([p])=>p);
+};
 /* The catalogue's and search's list. */
-export const visible=(P,{cat='All',q=''}={})=>P.filter(p=>(cat==='All'||p.cats.includes(cat))&&[p.name,p.kind,p.brand||''].join(' ').toLowerCase().includes(q));
+export const visible=(P,{cat='All',q=''}={})=>arrange(P).filter(p=>(cat==='All'||p.cats.includes(cat))&&[p.name,p.kind,p.brand||''].join(' ').toLowerCase().includes(q));
 /* Marks the featured pick: Untitled UI check-verified-02, with the badge in a fire gradient (a glow from yellow at the base out to red) and the tick in white. */
 const SEAL='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="seal" cx=".5" cy="1" r="1.05"><stop stop-color="#ffc23a"/><stop offset=".25" stop-color="#ff8f1f"/><stop offset=".52" stop-color="#f9561a"/><stop offset="1" stop-color="#d3220f"/></radialGradient></defs><path fill="url(#seal)" stroke="none" d="M17.901 4.999a2.03 2.03 0 0 0 1.1 1.1l1.744.723a2.033 2.033 0 0 1 1.1 2.656l-.722 1.744a2.03 2.03 0 0 0 0 1.556l.722 1.744a2.033 2.033 0 0 1-1.1 2.656L19 17.901A2.033 2.033 0 0 0 17.9 19l-.723 1.745a2.032 2.032 0 0 1-2.656 1.1l-1.744-.722a2.032 2.032 0 0 0-1.555 0l-1.745.723a2.033 2.033 0 0 1-2.654-1.1L6.1 19.001A2.033 2.033 0 0 0 5 17.9l-1.744-.723a2.033 2.033 0 0 1-1.1-2.654l.721-1.744a2.033 2.033 0 0 0 0-1.556l-.722-1.746a2.033 2.033 0 0 1 1.1-2.657L5 6.098A2.03 2.03 0 0 0 6.1 5l.723-1.745a2.033 2.033 0 0 1 2.656-1.1l1.744.722a2.033 2.033 0 0 0 1.555-.001l1.746-.72a2.032 2.032 0 0 1 2.655 1.1l.723 1.746v-.003Z"/><path stroke="#fff" stroke-width="2.25" d="m9 12 2 2 4.5-4.5"/></svg>';
 export const featureHTML=f=>f?`${ph(f)}<article><p class="small pick">${SEAL}Pick of the Month</p><div class="title"><h2><button type="button" class="open" aria-haspopup="dialog">${esc(f.name)}</button></h2>${go(f)}</div><p class="mute">${esc(f.why)}</p>
@@ -45,7 +59,6 @@ export const editionOf=n=>n.slice(shortName(n).length).replace(/^:\s+/,'');
 export const cardsHTML=(P,list)=>list.map(p=>`<article class="item">${ph(p)}${go(p)}${p.brand?`<p class="small">${esc(p.brand)}</p>`:''}<div class="line"><h3><button type="button" class="open" data-i="${P.indexOf(p)}" aria-haspopup="dialog">${esc(shortName(p.name))}</button></h3>${price(p)}</div></article>`).join('');
 /* The home page's sections, in order. A book joins the first section whose rule it meets and that has room, going by its kind, category, link
    and the Format row of its specifications, so new books sort themselves. */
-const spec=(p,name)=>(Array.isArray(p.specs)?p.specs:[]).filter(([k])=>k===name).map(([,v])=>v).join();
 /* A matching set, whose Series row reads "book 2 of 5", is represented by its first book, so it doesn't fill a section. */
 const laterInSet=p=>/book (?!1 )\d+ of \d/.test(spec(p,'Series'));
 const SHELVES=[
