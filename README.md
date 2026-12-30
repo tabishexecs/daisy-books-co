@@ -98,7 +98,7 @@ Products whose `url` goes to Etsy show "on" and the small Etsy logo (`public/ima
 
 ## Folio Society links
 
-Products whose `url` goes to foliosociety.com show "on Folio" instead of `price_inr`, because Folio doesn't sell in rupees. The column still needs a value (use 0), but visitors never see it.
+Products whose `url` goes to foliosociety.com show "on" and the small Folio logo (`public/images/folio.png`) instead of `price_inr`, because Folio doesn't sell in rupees. The column still needs a value (use 0), but visitors never see it.
 
 ## Adding specifications
 
