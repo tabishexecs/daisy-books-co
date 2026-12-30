@@ -1255,5 +1255,30 @@
       ["ISBN", "9781408845646"]
     ],
     "specs_source": "https://bookhero.co.nz/products/harry-potter-and-the-philosopher-s-stone"
+  },
+  {
+    "slug": "dune-collectible",
+    "name": "Dune: Barnes & Noble Collectible Edition",
+    "brand": "Frank Herbert",
+    "note": "Bonded leather with gilt edges",
+    "kind": "Science fiction",
+    "category": "Classics, Fantasy",
+    "price_inr": 0,
+    "why": "A young heir fights for the desert planet Arrakis, in a bonded leather hardback with gilt edges and a silk ribbon bookmark.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/dune-collectible.jpg",
+    "url": "https://www.amazon.in/dp/0425266540",
+    "image_inset": true,
+    "featured": false,
+    "position": 56,
+    "specs": [
+      ["Author", "Frank Herbert"],
+      ["Format", "Bonded leather hardback, gilt edges, silk ribbon bookmark"],
+      ["Series", "Dune, book 1"],
+      ["Pages", "576"],
+      ["Size", "16 × 23.9 cm"],
+      ["Publisher", "Ace Books for Barnes & Noble"],
+      ["ISBN", "9780425266540"]
+    ],
+    "specs_source": "https://www.barnesandnoble.com/w/dune/herbert-frank/1116890889"
   }
 ]
