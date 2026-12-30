@@ -1382,5 +1382,31 @@
       ["Publisher", "The Folio Society, March 2026"]
     ],
     "specs_source": "https://www.foliosociety.com/row/the-martian"
+  },
+  {
+    "slug": "kafka-on-the-shore-folio",
+    "name": "Kafka on the Shore: Folio Society Edition",
+    "brand": "Haruki Murakami",
+    "note": "Blue cloth hardback in a die-cut slipcase",
+    "kind": "Magical realism",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "A teenage runaway's story drifts between dream and reality, in an illustrated blue cloth hardback with a die-cut slipcase.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/kafka-on-the-shore-folio.jpg",
+    "image_credit": {"author": "The Folio Society", "source": "https://www.foliosociety.com/row/kafka-on-the-shore", "changes": "straightened and cropped to the front cover"},
+    "url": "https://www.foliosociety.com/row/kafka-on-the-shore",
+    "image_inset": true,
+    "featured": false,
+    "position": 61,
+    "specs": [
+      ["Author", "Haruki Murakami, translated by Philip Gabriel"],
+      ["Illustrator", "Daniel Liévano"],
+      ["Format", "Clothbound hardback, die-cut slipcase"],
+      ["New in this edition", "Introduction by Murakami, 7 colour illustrations"],
+      ["Pages", "528"],
+      ["Size", "17.1 × 25.4 cm"],
+      ["Publisher", "The Folio Society, September 2021"]
+    ],
+    "specs_source": "https://www.foliosociety.com/row/kafka-on-the-shore"
   }
 ]
