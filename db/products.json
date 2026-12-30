@@ -1330,5 +1330,31 @@
       ["ISBN", "9789354405754"]
     ],
     "specs_source": "https://www.flipkart.com/animal-farm-deluxe-hardbound-edition/p/itmfcae23a0305c1"
+  },
+  {
+    "slug": "the-hobbit-folio",
+    "name": "The Hobbit: Folio Society Edition",
+    "brand": "J.R.R. Tolkien",
+    "note": "Gold-patterned hardback in a slipcase",
+    "kind": "Fantasy novel",
+    "category": "Classics, Fantasy",
+    "price_inr": 0,
+    "why": "Bilbo Baggins leaves his quiet home to help win back a dragon's treasure, in a gold-patterned hardback with Smaug on the cover.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/the-hobbit-folio.jpg",
+    "image_credit": {"author": "The Folio Society", "source": "https://www.foliosociety.com/usa/the-hobbit", "changes": "straightened and cropped to the front cover"},
+    "url": "https://www.foliosociety.com/usa/the-hobbit",
+    "image_inset": true,
+    "featured": false,
+    "position": 59,
+    "specs": [
+      ["Author", "J.R.R. Tolkien"],
+      ["Illustrator", "Eric Fraser"],
+      ["Format", "Hardback blocked in gold, in a plain slipcase"],
+      ["New in this edition", "19 black and white illustrations, printed map endpapers"],
+      ["Pages", "248"],
+      ["Size", "14.6 × 22.9 cm"],
+      ["Publisher", "The Folio Society"]
+    ],
+    "specs_source": "https://www.foliosociety.com/usa/the-hobbit"
   }
 ]
