@@ -1280,5 +1280,31 @@
       ["ISBN", "9780425266540"]
     ],
     "specs_source": "https://www.barnesandnoble.com/w/dune/herbert-frank/1116890889"
+  },
+  {
+    "slug": "the-martian-deluxe",
+    "name": "The Martian: The Deluxe Special Edition",
+    "brand": "Andy Weir",
+    "note": "Hardback with patterned sprayed edges",
+    "kind": "Science fiction",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "An astronaut left behind on Mars has to science his way home, in a hardback with patterned sprayed edges and illustrated endpapers.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/the-martian-deluxe.jpg",
+    "url": "https://www.amazon.in/dp/1529993199",
+    "image_inset": true,
+    "featured": false,
+    "position": 57,
+    "specs": [
+      ["Author", "Andy Weir"],
+      ["Format", "Hardback with patterned sprayed edges and a stamped case"],
+      ["New in this edition", "New cover art, full-colour illustrated endpapers"],
+      ["Pages", "384"],
+      ["Size", "16.4 × 24.2 cm"],
+      ["Weight", "596 g"],
+      ["Publisher", "Penguin, May 2026"],
+      ["ISBN", "9781529993196"]
+    ],
+    "specs_source": "https://www.penguin.co.uk/books/419373/the-martian-by-weir-andy/9781529993196"
   }
 ]
