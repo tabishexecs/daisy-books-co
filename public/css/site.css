@@ -2,6 +2,7 @@
    It has no rupee sign, so Geist supplies just that one character; the browser fetches Geist only for it. */
 @font-face{font-family:'Switzer';src:url(https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/fonts/Switzer-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist';src:url(/fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:'Geist Pixel Square';src:url(/fonts/GeistPixel-Square.woff2) format('woff2');font-weight:400;font-display:swap}
 /* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24; plus 15 for the header tabs, and 18 and 15 for the pop-up cards), three weights (400 text, 450 buttons, 550 headings), no accent colour */
 :root{--bg:#f2f2f2;--ink:#111;--mute:#666;--rule:#ddd;--fill:#fff;--foot:#d4d4d4;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -216,9 +217,8 @@ a.price img.folio{width:20px;height:20px;margin:-4px 0 -3px;vertical-align:-3px}
 .sign .float img{display:block}
 @media (prefers-reduced-motion:no-preference){.sign .float img:first-child{animation:float 2.5s ease-in-out infinite alternate}}
 @keyframes float{from{transform:translateY(4px)}to{transform:translateY(-8px)}}
-/* The name, in the same font, size and spacing as the letters in the strip above (js/dissolve.js): one letter to every 8px. */
-.sign .name{display:grid;grid-auto-flow:column;grid-auto-columns:8px;font:700 10px/14px ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;text-align:center}
-.sign .name i{font-style:normal}
+/* The name, in square pixels to go with the tiles of the logo. The font has no bold, so an outline in the same colour thickens it. */
+.sign .name{font:400 14px/16px 'Geist Pixel Square',ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.04em;-webkit-text-stroke:.022em}
 .sign .pill{align-self:stretch;margin-top:8px}
 .sign p:empty{display:none}
 .pill{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:4px 4px 4px 16px}
