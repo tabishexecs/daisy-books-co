@@ -143,7 +143,7 @@ It uses two environment variables, set in Vercel under **Settings → Environmen
 | `RESEND_API_KEY` | **Required.** A Resend API key with full access. Keep it secret |
 | `RESEND_SEGMENT_ID` | The id of the Resend segment new sign-ups join. Resend sends newsletters to a segment, so without this you add contacts to one by hand before sending |
 
-Put Resend's unsubscribe link in every newsletter. The form doesn't work in `npm run serve`, which never saves anything.
+Put Resend's unsubscribe link in every newsletter. Finished newsletters are in `newsletters/`, and their images in `public/images/newsletter/`. Keep those images: emails already sent load them from the site. The form doesn't work in `npm run serve`, which never saves anything.
 
 ## Clicks on shop links
 
