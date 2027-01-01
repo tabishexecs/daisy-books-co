@@ -71,6 +71,7 @@ The Catalogue sorts itself, so new books find their own place. Books are grouped
 
 - An author's books (same `brand`) stay together, and authors with the most books come first.
 - Each author's matching set (`book 2 of 5` in the `Series` row) comes first, then other editions in reading order, then handmade ones.
+- Books of the same edition stay together, editions with the most books first. The edition is the part of the name after the last colon, so name every book in a set the same way, e.g. `Harry Potter and the Chamber of Secrets: MinaLima Edition`.
 
 To change the order of the groups, edit `GENRES` in `public/js/render.js`.
 
