@@ -1,5 +1,6 @@
 // Local preview server: `npm run serve`, then open http://localhost:3000.
-// Serves public/ as-is, and the home page with products drawn in, as on the live site.
+// Serves public/ as-is, and the home page with products drawn in, as on the live site, also at each
+// book's own address (/books/slug), with the sitemap at /sitemap.xml.
 // Products come from the database through the same code as the live site (api/page.js,
 // api/products.js) when DATABASE_URL is set in .env.local; it only reads, never writes.
 // Without it, the sample products in db/products.json are used instead, so the page still
@@ -16,9 +17,10 @@ const products = join(root, 'db', 'products.json');
 const port = Number(process.env.PORT) || 3000;
 // Loaded only when there is a database to read: lib/products.js connects as soon as it loads.
 const api = process.env.DATABASE_URL
-  ? { products: await import('../api/products.js'), page: await import('../api/page.js') }
+  ? { products: await import('../api/products.js'), page: await import('../api/page.js'), sitemap: await import('../api/sitemap.js') }
   : null;
-const { renderPage } = await import('../lib/page.js');
+const { renderPage, sitemapXML } = await import('../lib/page.js');
+const { slugFromPath } = await import('../public/js/render.js');
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -70,10 +72,20 @@ createServer(async (req, res) => {
       const r = await api.products.GET();
       return send(r.status, await r.text(), types['.json']);
     }
-    if (path === '/' || path === '/index.html') {
-      if (!api) return send(200, withReload(await renderPage(JSON.parse(await readFile(products, 'utf8')))), types['.html']);
-      const r = await api.page.GET();
-      return send(r.status, withReload(await r.text()), types['.html']);
+    if (path === '/sitemap.xml') {
+      if (!api) return send(200, sitemapXML(JSON.parse(await readFile(products, 'utf8'))), types['.xml']);
+      const r = await api.sitemap.GET();
+      return send(r.status, await r.text(), types['.xml']);
+    }
+    const slug = slugFromPath(path);
+    if (path === '/' || path === '/index.html' || slug) {
+      if (api) {
+        const r = await api.page.GET(new Request(new URL(req.url, 'http://localhost')));
+        return send(r.status, withReload(await r.text()), types['.html']);
+      }
+      const rows = JSON.parse(await readFile(products, 'utf8'));
+      const missing = slug && !rows.some((r) => r.slug === slug);
+      return send(missing ? 404 : 200, withReload(await renderPage(rows, missing ? null : slug)), types['.html']);
     }
     let file = normalize(join(pub, path.endsWith('/') ? path + 'index.html' : path));
     // Never serve anything outside public/.

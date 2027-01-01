@@ -11,7 +11,8 @@ public/               Served as-is (no build step)
   js/render.js        Turns products into markup; used by both the server and the browser
   js/app.js           Search, tabs, cards, windows
   fonts/  images/     Fonts and logo
-api/page.js           The home page (/), with products already in it
+api/page.js           The home page (/), with products already in it, and each book's own page (/books/slug)
+api/sitemap.js        /sitemap.xml, listing each book's page for Google
 api/products.js       Published products as JSON, for when the page arrives without them
 api/subscribe.js      Saves newsletter sign-ups to Resend
 api/click.js          Counts clicks on shop links
@@ -91,7 +92,17 @@ Products whose `url` goes to Amazon follow the Amazon Associates terms:
 
 ## Google and shared links
 
-The page title, description and share image are set in the `<head>` of `templates/index.html`. The image shown when someone shares the site is `public/images/share.png` (1200 × 630). `public/robots.txt` and `public/sitemap.xml` help Google find the site. If the site's address changes, update it in all three files.
+The page title, description and share image are set in the `<head>` of `templates/index.html`. The image shown when someone shares the site is `public/images/share.png` (1200 × 630). `public/robots.txt` tells Google where the sitemap is. If the site's address changes, update it in those two files and in `SITE` in `lib/page.js`.
+
+### Each book's own page
+
+Every published book has its own address, made from its `slug`: `https://daisybooks.xyz/books/dune-collectible`. It shows the home page with that book's details window open, exactly as a click on its card does, so Google can list each book on its own. Clicking a card puts the book's address in the address bar, so a copied link leads to that book, and Back closes the window.
+
+The page's title, description and share image come from the book: its `name`, its `why` (or `note`) and its `image`. Its `Author`, `Illustrator`, `ISBN`, `Pages` and `Publisher` rows in `specs` are passed to Google as book details.
+
+`/sitemap.xml` lists every published book's page and updates itself. A book that is unpublished or deleted leaves the sitemap, and its page answers "not found", so Google drops it. Changing a book's `slug` changes its address too, so links to the old one stop working: keep slugs as they are once a book is live.
+
+Submit `https://daisybooks.xyz/sitemap.xml` once in [Google Search Console](https://search.google.com/search-console) (**Sitemaps**) to have the book pages found sooner.
 
 ## Etsy links
 
