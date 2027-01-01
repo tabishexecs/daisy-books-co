@@ -38,12 +38,14 @@ const spec=(p,name)=>(Array.isArray(p.specs)?p.specs:[]).filter(([k])=>k===name)
    Kinds come in this order, and a book takes the first that fits; anything else goes last. */
 const GENRES=[/^(epic |children's )?fantasy/i,/young adult/i,/romance|romantic/i,/science fiction|comic/i,/children's/i,/classic|gothic|detective/i];
 /* Within a kind, an author's books stay together, authors with the most books first. Each author's matching set ("book 2 of 5") comes first,
-   then other editions in reading order, then handmade ones. Ties keep the database's order. */
+   then other editions in reading order, then handmade ones. Books of one edition (the part of the name after the last colon) stay together,
+   editions with the most books first, so two illustrated sets of a series don't interleave. Ties keep the database's order. */
 export const arrange=P=>{
   const by=p=>p.brand||p.slug,authors=P.map(by);
+  const ed=p=>by(p)+'\n'+(p.name.includes(':')?p.name.slice(p.name.lastIndexOf(':')+1).trim().toLowerCase():''),eds=P.map(ed);
   const key=p=>{
-    const genre=GENRES.findIndex(g=>g.test(p.kind)),series=spec(p,'Series'),book=series.match(/book (\d+)/);
-    return [genre<0?GENRES.length:genre,-authors.filter(a=>a===by(p)).length,authors.indexOf(by(p)),/handmade/i.test(p.name+spec(p,'Format'))?1:0,/book \d+ of \d/.test(series)?0:1,book?+book[1]:Infinity];
+    const genre=GENRES.findIndex(g=>g.test(p.kind)),series=spec(p,'Series'),book=series.match(/book (\d+)/),n=eds.filter(e=>e===ed(p)).length;
+    return [genre<0?GENRES.length:genre,-authors.filter(a=>a===by(p)).length,authors.indexOf(by(p)),/handmade/i.test(p.name+spec(p,'Format'))?1:0,/book \d+ of \d/.test(series)?0:1,-n,n>1?eds.indexOf(ed(p)):-1,book?+book[1]:Infinity];
   };
   return P.map(p=>[p,key(p)]).sort(([,a],[,b])=>{const i=a.findIndex((v,n)=>v!==b[n]);return i<0?0:a[i]<b[i]?-1:1}).map(([p])=>p);
 };
