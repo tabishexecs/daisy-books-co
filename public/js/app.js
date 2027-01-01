@@ -1,4 +1,4 @@
-import {esc,link,isAmazon,priceShop,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,shelvesHTML,thumbsHTML,shortName,editionOf} from './render.js';
+import {fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,shelvesHTML,thumbsHTML,detailHTML,bookPath,slugFromPath,SITE_TITLE,bookTitle} from './render.js';
 import {drawDissolve,clearDissolve} from './dissolve.js';
 const $=id=>document.getElementById(id);
 /* Products arrive inside the page (see lib/page.js), or else from /api/products (see api/products.js). */
@@ -32,7 +32,7 @@ function openPage(name){
   cat='All';
   setPage(name);scrollTo(0,0);
   document.querySelector('main').animate([{opacity:0},{opacity:1}],{duration:250,easing:'ease'});
-  try{history.pushState(null,'',name==='browse'?'#browse':'#top')}catch(e){}
+  try{history.pushState(null,'',name==='browse'?'/#browse':'/#top')}catch(e){}
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href="#browse"],a[href="#top"]');
@@ -61,7 +61,13 @@ function countClick(e){
 }
 document.addEventListener('click',countClick);
 document.addEventListener('auxclick',countClick);
-addEventListener('popstate',()=>setPage(pageFromHash()));
+/* Back and Forward. A book's address keeps the page it was opened from (see openProduct), so the page behind the window stays put. */
+addEventListener('popstate',()=>{
+  const slug=slugFromPath(location.pathname);
+  setPage(history.state?.page||pageFromHash());
+  if(slug)openProduct(P.find(p=>p.slug===slug),false);
+  else if($('detail').open)$('detail').close();
+});
 /* Newsletter in the menu glides down to the sign-up form instead of jumping. */
 document.querySelector('header nav a[href="#subscribe"]').addEventListener('click',e=>{
   e.preventDefault();
@@ -80,31 +86,35 @@ function draw(){
   put($('grid'),cardsHTML(P,l));
   $('empty').hidden=!loaded||!!l.length;
 }
-/* A click anywhere on a card opens its details. The arrow still goes straight to the shop. */
-$('grid').onclick=$('shelves').onclick=e=>{const b=e.target.closest('.open');if(b)openProduct(P[b.dataset.i])};
-/* So does a click on the featured pick's photo or text, except on a link, or when the click ends a text selection. */
-$('feature').onclick=e=>{if(e.target.closest('.ph,article')&&!e.target.closest('a')&&getSelection().isCollapsed)openProduct(f)};
-/* Specifications aren't in the database yet. Until they are, these rows show where they will go.
-   When they arrive, the API can send specs as [["Weight","1.2 kg"],...] and they replace the placeholders. */
-const SPEC_ROWS=['Dimensions','Weight','Material','Warranty'];
+/* A click anywhere on a card opens its details. The arrow still goes straight to the shop. The book's name is a link to its own address:
+   a plain click opens the details here, while a middle click or Ctrl/Cmd-click opens the book in a new tab, as links do. */
+const newTab=e=>e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey;
+$('grid').onclick=$('shelves').onclick=e=>{const b=e.target.closest('.open');if(b&&!newTab(e)){e.preventDefault();openProduct(P[b.dataset.i])}};
+/* So does a click on the featured pick's photo or text, except on a shop link, or when the click ends a text selection. */
+$('feature').onclick=e=>{
+  const name=e.target.closest('a.open');
+  if(name&&newTab(e))return;
+  if(name)e.preventDefault();
+  if(e.target.closest('.ph,article')&&!e.target.closest('a:not(.open)')&&getSelection().isCollapsed)openProduct(f);
+};
 /* Opens a window over the page, noting how wide the scrollbar is before it goes away (see --bar in site.css). */
 function openWindow(d){
   document.documentElement.style.setProperty('--bar',innerWidth-document.documentElement.clientWidth+'px');
   d.showModal();
 }
-function openProduct(p){
+/* Opens a book's details. A click also puts the book's own address in the address bar, noting the page behind it.
+   On that address already (arriving there, or Back and Forward), the address stays as it is. */
+function openProduct(p,fromClick=true){
   if(!p)return;
-  const specs=Array.isArray(p.specs)&&p.specs.length?p.specs:SPEC_ROWS.map(k=>[k,'—']),edition=editionOf(p.name);
-  /* What the edition adds comes first when it's listed, then the edition, then the rest in their own order. */
-  const isNew=([k])=>k==='New in this edition',rows=[...specs.filter(isNew),...(edition?[['Edition',edition]]:[]),...specs.filter(r=>!isNew(r))];
-  $('detailBody').innerHTML=`<div class="sum">
-<div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>
-<div class="what"><div class="name"><h2 id="detailTitle">${esc(shortName(p.name))}</h2><p class="mute" id="detailWhy">${esc(p.why||p.note||'')}</p></div>
-<div class="buy">${p.url?`<a class="shop" ${link(p)}>${priceShop(p.url)?'Buy on '+priceShop(p.url):'Buy'} ${ARROW}</a>${isAmazon(p.url)?`<p class="small mute">${DISCLOSURE}</p>`:''}`:`<span class="shop" aria-disabled="true">Buy ${ARROW}</span>`}</div></div></div>
-<dl class="specs">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${creditHTML(p.credit)}`;
+  if(fromClick&&slugFromPath(location.pathname)!==p.slug)try{history.pushState({page,book:true},'',bookPath(p.slug))}catch(e){}
+  document.title=bookTitle(p);
+  const html=detailHTML(p);
+  /* Already showing this book: nothing to redraw. */
+  if($('detail').open&&$('detailBody')._html===html)return;
+  $('detailBody').innerHTML=$('detailBody')._html=html;
   swipeSpecs();
   $('detailBody').parentElement.scrollTop=0;
-  openWindow($('detail'));
+  if(!$('detail').open)openWindow($('detail'));
   clipWhy();
   /* Focus goes to the window, not its close button: some phone browsers would draw the keyboard ring around the button. */
   $('detailBody').parentElement.focus();
@@ -134,6 +144,14 @@ $('detailBody').onclick=e=>{toggleWhy(e)};
 $('detailBody').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&toggleWhy(e))e.preventDefault()};
 addEventListener('resize',clipWhy);
 $('detailX').onclick=()=>$('detail').close();
+/* However the window closes (the ×, Escape, a click outside, or Back), the address goes back to the page behind it.
+   If a click added the book's address, Back is pressed for the visitor, so a later Back doesn't reopen it. Otherwise the address is swapped. */
+$('detail').addEventListener('close',()=>{
+  document.title=SITE_TITLE;
+  if(!slugFromPath(location.pathname))return;
+  if(history.state?.book)history.back();
+  else try{history.replaceState(null,'',page==='browse'?'/#browse':'/')}catch(e){}
+});
 /* A click on the dimmed area outside the window closes it too. */
 $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.cat;draw()}};
@@ -274,6 +292,15 @@ $('welcomeX').onclick=$('welcomeGo').onclick=leaveWelcome;
 $('welcome').oncancel=e=>{e.preventDefault();leaveWelcome();if(leaving&&!e.defaultPrevented)document.body.append($('welcomeVeil'))};
 /* A click outside the window closes it too. */
 $('welcome').onclick=e=>{if(!e.target.closest('.welcome'))leaveWelcome()};
+/* On a book's own address (/books/...), its details open over the home page, and the welcome window waits for another visit.
+   For a book that isn't listed (any more), the home page shows, at the home page's address. */
+function openBookOrWelcome(){
+  const slug=slugFromPath(location.pathname);
+  if(!slug)return welcome();
+  const p=P.find(p=>p.slug===slug);
+  if(p)openProduct(p,false);
+  else try{history.replaceState(null,'','/')}catch(e){}
+}
 async function start(){
   /* Usually the server has already drawn the products into the page. The browser takes them from
      there, notes what is on screen, and redraws only what differs (for example on #browse). */
@@ -282,7 +309,7 @@ async function start(){
     priming=true;
     try{showProducts(JSON.parse(inPage.textContent).map(fromApi))}finally{priming=false}
     setPage(pageFromHash());
-    welcome();
+    openBookOrWelcome();
     return;
   }
   setPage(pageFromHash());
@@ -290,7 +317,7 @@ async function start(){
     const res=await fetch('/api/products');
     if(!res.ok)throw new Error(res.status);
     showProducts((await res.json()).map(fromApi));
-    welcome();
+    openBookOrWelcome();
   }catch(e){
     loaded=true;draw();
     $('empty').textContent="Products couldn't load. Please refresh the page.";

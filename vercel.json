@@ -3,7 +3,9 @@
   "regions": ["sin1"],
   "rewrites": [
     { "source": "/", "destination": "/api/page" },
-    { "source": "/index.html", "destination": "/api/page" }
+    { "source": "/index.html", "destination": "/api/page" },
+    { "source": "/books/:slug", "destination": "/api/page?slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
   ],
   "functions": {
     "api/page.js": { "includeFiles": "templates/**" }
