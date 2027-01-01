@@ -1408,5 +1408,33 @@
       ["Publisher", "The Folio Society, September 2021"]
     ],
     "specs_source": "https://www.foliosociety.com/row/kafka-on-the-shore"
+  },
+  {
+    "slug": "goblet-of-fire-minalima",
+    "name": "Harry Potter and the Goblet of Fire: Interactive Illustrated Edition",
+    "brand": "J.K. Rowling",
+    "note": "Full-colour hardback with eight paper-engineered pieces",
+    "kind": "Children's fantasy",
+    "category": "Fantasy",
+    "price_inr": 0,
+    "why": "Harry's fourth year at Hogwarts, when the Triwizard Tournament comes to school, in full colour with eight paper-engineered pieces to open, from the Weasleys' tent at the Quidditch World Cup to the Dark Mark in the sky.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/goblet-of-fire-minalima.jpg",
+    "image_credit": {"author": "Bloomsbury", "source": "https://bookhero.co.nz/products/harry-potter-and-the-goblet-of-fire-interactive-illustrated-edition-by-jk-rowling-9781526691262", "changes": "resized"},
+    "url": "https://www.amazon.in/dp/1526691264",
+    "image_inset": true,
+    "featured": false,
+    "position": 62,
+    "specs": [
+      ["Author", "J.K. Rowling"],
+      ["Illustrator", "Karl James Mountford"],
+      ["Format", "Illustrated hardback"],
+      ["New in this edition", "Colour illustrations throughout, 8 interactive paper-engineered elements"],
+      ["Series", "Harry Potter, book 4"],
+      ["Pages", "608"],
+      ["Size", "15.2 × 22.9 cm"],
+      ["Publisher", "Bloomsbury, October 2025"],
+      ["ISBN", "9781526691262"]
+    ],
+    "specs_source": "https://bookhero.co.nz/products/harry-potter-and-the-goblet-of-fire-interactive-illustrated-edition-by-jk-rowling-9781526691262"
   }
 ]
