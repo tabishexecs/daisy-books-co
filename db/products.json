@@ -1519,5 +1519,31 @@
       ["ISBN", "9781526626585"]
     ],
     "specs_source": "https://bookhero.co.nz/products/harry-potter-and-the-philosopher-s-stone-minalima-edition"
+  },
+  {
+    "slug": "hobbit-illustrated",
+    "name": "The Hobbit: Illustrated by the Author",
+    "brand": "J.R.R. Tolkien",
+    "note": "Bilbo's journey with over 50 of Tolkien's own pictures",
+    "kind": "Fantasy novel",
+    "category": "Classics, Fantasy",
+    "price_inr": 0,
+    "why": "Bilbo Baggins sets off with Gandalf and thirteen dwarves to win back a treasure from the dragon Smaug, in a hardback with the text in two colours and more than 50 of Tolkien's own sketches, drawings, paintings and maps.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/hobbit-illustrated.jpg",
+    "url": "https://www.amazon.in/dp/0008627789",
+    "image_inset": true,
+    "featured": false,
+    "position": 66,
+    "specs": [
+      ["Author", "J.R.R. Tolkien"],
+      ["Format", "Hardback"],
+      ["New in this edition", "Over 50 sketches, drawings, paintings and maps, text printed in two colours"],
+      ["Pages", "384"],
+      ["Size", "15.3 × 23.2 cm"],
+      ["Weight", "930 g"],
+      ["Publisher", "HarperCollins, September 2023"],
+      ["ISBN", "9780008627782"]
+    ],
+    "specs_source": "https://blackwells.co.uk/bookshop/product/The-Hobbit-by-J-R-R-Tolkien/9780008627782"
   }
 ]
